@@ -1,5 +1,35 @@
 [
   {
+    "version": "Build du 6 décembre",
+    "date": "2026-12-06",
+    "new": [
+      "The morning comes where everybody stands",
+      "The game starts in front of the pound, by the parked truck",
+      "Dédé's slate takes the place of the money the commune advanced",
+      "A slider for each family of sounds, inverted mouse, field of view, brightness, sound in the background",
+      "Pictures for the gnome, the barbecue, the ball, the firecracker, the buoy and the gas bomb in the satchel bar"
+    ],
+    "improved": [],
+    "fixed": [
+      "Nothing held grows more than half as big again as at arm's length",
+      "Villagers never end up inside a wall, a counter or a fence",
+      "A slider's knob is caught by the click that comes down on it",
+      "The loudest sounds come down to the level of the others",
+      "The pause without the card of the address and the card of the keys",
+      "Each objective line says one thing to do, with its count after a dot",
+      "A sale that pays Dédé's slate counts the slate down instead of a gain",
+      "The truck slides along walls, turns about its rear wheels and is never seen inside a house",
+      "A blow against a wall is heard once, and the truck slows along it the same at any frame rate",
+      "A beast that spent the night in the cage gets up where there is room beside the truck",
+      "A villager knocked down falls the same way on every machine, and is seen going down",
+      "A family slider above 100 % makes its sounds louder instead of stopping at full",
+      "The animals' slider starts at a quarter, not silent, for a player who had switched the calls off",
+      "Josiane's sandwich line waits for a player too far to hear it"
+    ],
+    "tech": 15,
+    "lang": "en"
+  },
+  {
     "version": "Build du 25 novembre",
     "date": "2026-11-25",
     "new": [
