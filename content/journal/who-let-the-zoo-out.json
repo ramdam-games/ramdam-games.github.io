@@ -7,7 +7,18 @@
       "The game starts in front of the pound, by the parked truck",
       "Dédé's slate takes the place of the money the commune advanced",
       "A slider for each family of sounds, inverted mouse, field of view, brightness, sound in the background",
-      "Pictures for the gnome, the barbecue, the ball, the firecracker, the buoy and the gas bomb in the satchel bar"
+      "Pictures for the gnome, the barbecue, the ball, the firecracker, the buoy and the gas bomb in the satchel bar",
+      "A clock of the game for the tours",
+      "A fault to make the carry tour fail on purpose",
+      "A test game without a graphics card sees through views the shape of the window",
+      "-loadheavy, a load copy that asks more of the graphics card",
+      "A free machine told from a busy one, a test game followed by its beat",
+      "Tours in lanes, locked on the clock of the game, each summed up in one line",
+      "The batch build at below normal priority, never while a game of the copy runs",
+      "The proof that a starved machine gives the same verdicts",
+      "The robot series locked on the clock of the game, in parts and sets",
+      "The network check of one game locked, of two games UNTRUSTED on a busy machine",
+      "Tours without the graphics card"
     ],
     "improved": [],
     "fixed": [
@@ -24,9 +35,24 @@
       "A villager knocked down falls the same way on every machine, and is seen going down",
       "A family slider above 100 % makes its sounds louder instead of stopping at full",
       "The animals' slider starts at a quarter, not silent, for a player who had switched the calls off",
-      "Josiane's sandwich line waits for a player too far to hear it"
+      "Josiane's sandwich line waits for a player too far to hear it",
+      "The grab and the end film on the clock of the game",
+      "The truck slide on two set steps",
+      "The sounds of the slider check kept playing",
+      "No instanced call from a game started without a graphics card",
+      "The cash refused for want of money on the clock of the game",
+      "The truck slide on the clock of the wall compared with as fast as the machine draws",
+      "A launcher stopped halfway stops its games",
+      "No game started when no port is free",
+      "The proof finds the tour's game once its launcher is gone",
+      "The proof watches for the player's game while its load settles",
+      "The proof's exit code tells PROVED from NOT PROVED",
+      "The plain chapter tour keeps its lines in the summary",
+      "The proof no longer takes the system for the player's game",
+      "The proof puts a load copy in front of the tour's game",
+      "The loop variables of the launchers no longer shadow -Lane and -Port"
     ],
-    "tech": 15,
+    "tech": 19,
     "lang": "en"
   },
   {
