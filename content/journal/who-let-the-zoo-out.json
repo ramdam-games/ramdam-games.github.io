@@ -1,5 +1,24 @@
 [
   {
+    "version": "Build du 7 décembre",
+    "date": "2026-12-07",
+    "new": [],
+    "improved": [],
+    "fixed": [
+      "The truck slides on along a hedge of boxes and round its bend",
+      "The totem, the scarecrows and the wind turbines keep a mast",
+      "Measure the trunks afresh at every build of the town",
+      "A jump in the shallows lands with the small splash",
+      "No steps heard from a player who swims in 1.05 to 1.25 m of water",
+      "The four strokes as loud as the one they replaced",
+      "The face the rays see is kept only when it is a wall",
+      "The deep plunge is for a real fall, not for a hop into the shallows",
+      "Rays that pass over a low thing look again down its side"
+    ],
+    "tech": 12,
+    "lang": "en"
+  },
+  {
     "version": "Build du 6 décembre",
     "date": "2026-12-06",
     "new": [
@@ -18,7 +37,10 @@
       "The proof that a starved machine gives the same verdicts",
       "The robot series locked on the clock of the game, in parts and sets",
       "The network check of one game locked, of two games UNTRUSTED on a busy machine",
-      "Tours without the graphics card"
+      "Tours without the graphics card",
+      "The strokes of a swimmer differ",
+      "Wet steps, two splashes and a plop",
+      "Calm water near the lake and the pool"
     ],
     "improved": [],
     "fixed": [
@@ -50,9 +72,14 @@
       "The plain chapter tour keeps its lines in the summary",
       "The proof no longer takes the system for the player's game",
       "The proof puts a load copy in front of the tour's game",
-      "The loop variables of the launchers no longer shadow -Lane and -Port"
+      "The loop variables of the launchers no longer shadow -Lane and -Port",
+      "A muted copy is silent instead of crackling",
+      "A starved test game is silent",
+      "The collision of a tree follows its drawn trunk",
+      "The corner tour finds a tree by the trunk on its child",
+      "The truck slides along a wall at any frame rate"
     ],
-    "tech": 19,
+    "tech": 24,
     "lang": "en"
   },
   {
