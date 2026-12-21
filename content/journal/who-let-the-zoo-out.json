@@ -1,8 +1,62 @@
 [
   {
+    "version": "Build du 21 décembre",
+    "date": "2026-12-21",
+    "new": [
+      "See through the water, from in it and from under it"
+    ],
+    "improved": [],
+    "fixed": [
+      "The lawn no longer shows at the edge of the pool",
+      "Make the beds of the lake and of the pool fit to be seen"
+    ],
+    "tech": 3,
+    "lang": "en"
+  },
+  {
+    "version": "Build du 20 décembre",
+    "date": "2026-12-20",
+    "new": [
+      "One shade for the shadow of a blow, and shadows that meet are one",
+      "No mark on the ground for the butt of a called animal"
+    ],
+    "improved": [],
+    "fixed": [
+      "Make every blow fair to dodge and drop the painted lane of a charge",
+      "Butts land on contact and a charge squares up again at each bounce"
+    ],
+    "tech": 3,
+    "lang": "en"
+  },
+  {
+    "version": "Build du 19 décembre",
+    "date": "2026-12-19",
+    "new": [
+      "Harder bosses, five fight mechanics and blows announced by a shadow"
+    ],
+    "improved": [],
+    "fixed": [],
+    "tech": 1,
+    "lang": "en"
+  },
+  {
     "version": "Build du 7 décembre",
     "date": "2026-12-07",
-    "new": [],
+    "new": [
+      "A dart in a big beast counts for less the bigger the team",
+      "-Reel films a fight for a person to watch",
+      "Real, brighter recordings for falls, knocks, landings and blows",
+      "The big beasts run all over the quarter between blows",
+      "Bernard throws you at a colleague and leaps at whoever hides",
+      "The bar and the music of a fight reach 90 m",
+      "The paint of a blow is the scenery itself, one shape with one line",
+      "Back on their feet, a player is left alone for a blink",
+      "Bernard never stands still and leaps over houses",
+      "Big beasts call the animals round their fight",
+      "Every big beast is furious from the start and shakes darts off sooner",
+      "No moment out of harm's way once back on their feet",
+      "A player out of a boss fight stays out while the beast stands"
+    ],
     "improved": [],
     "fixed": [
       "The truck slides on along a hedge of boxes and round its bend",
@@ -13,9 +67,21 @@
       "The four strokes as loud as the one they replaced",
       "The face the rays see is kept only when it is a wall",
       "The deep plunge is for a real fall, not for a hop into the shallows",
-      "Rays that pass over a low thing look again down its side"
+      "Rays that pass over a low thing look again down its side",
+      "Dull thuds for a body that falls, a player knocked over and a landing",
+      "One line on a big beast's card, the coming blow lights the rim of its window",
+      "Falls, knocks, landings and blows taken as they are from Kenney's Impact Sounds",
+      "Big beasts bounce off what stops them instead of being dazed",
+      "Bernard keeps to his way home and never lands inside things",
+      "A dart in Bernard stays in the bone it hit as he moves and falls",
+      "The grass of the roundabout is solid ground",
+      "Nothing moves on the card of the big beast",
+      "The bubble of a villager keeps clear of the rest of the screen",
+      "The bubble of a villager is pushed out of each block of the screen, as a pin is",
+      "Keep a hand of room past the head of a villager laid down",
+      "Bernard leaps out of a spot he is wedged in"
     ],
-    "tech": 12,
+    "tech": 21,
     "lang": "en"
   },
   {
