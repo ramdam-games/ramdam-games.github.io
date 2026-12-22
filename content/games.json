@@ -400,7 +400,7 @@
         ["Niveaux", "120, puis une île par jour"],
         ["Prix", "Gratuit, avec des publicités sur Android"],
         ["Moteur", "Godot 4"],
-        ["Sortie", "Pas encore de date"]
+        ["Sortie sur Android", "Pas encore de date"]
       ],
       "where": [
         ["Android", "En préparation", "La première sortie se fera sur Google Play. Le Discord cherche des testeurs pour les semaines qui précèdent."],

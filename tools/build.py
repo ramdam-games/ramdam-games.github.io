@@ -298,7 +298,7 @@ def playable(g):
     if not g.get("play") or not os.path.exists(path):
         return []
     with open(path, encoding="utf-8") as f:
-        return [["En ligne", "Version " + f.read().strip()]]
+        return [["Dans le navigateur", "Version " + f.read().strip()]]
 
 
 def build_game(g):
