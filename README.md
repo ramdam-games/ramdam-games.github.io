@@ -6,6 +6,7 @@ Le site publié est le dossier `docs/`, généré par `tools/build.py` à partir
 
 - `content/games.json` : textes, images et fiches des jeux.
 - `content/journal/<jeu>.json` : notes de version. Le workflow `Journal` les remplit tout seul toutes les deux heures à partir des commits des dépôts des jeux (`feat` donne une nouveauté, `fix` une correction, `perf`, `style`, `ui` et `ux` une amélioration, le reste compte comme technique). Une version marquée `"edited": true` a été réécrite à la main et n'est plus touchée.
+- `content/playable/<jeu>.txt` : le numéro de la version jouée dans le navigateur, écrit par le workflow `Journal` à chaque tag et montré sur la page du jeu.
 - `content/privacy/<jeu>.html` : politique de confidentialité, publiée à l'adresse `/jeux/<jeu>/privacy.html`. Le jeu, AdMob et les boutiques y renvoient, donc cette adresse ne change plus.
 - `docs/app-ads.txt` : la ligne qu'AdMob vérifie avant de payer les publicités de Floriver.
 - `docs/bloomstead/` et `docs/bloomstead-privacy/` : les anciennes adresses de Floriver, qui renvoient vers sa page.

@@ -292,13 +292,22 @@ def news_card(g, c, up):
     </a>"""
 
 
+def playable(g):
+    """The version people play in the browser, a number that the workflow Journal writes at each tag."""
+    path = os.path.join(ROOT, "content", "playable", g["slug"] + ".txt")
+    if not g.get("play") or not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return [["En ligne", "Version " + f.read().strip()]]
+
+
 def build_game(g):
     up = "../../"
     slug = g["slug"]
     img = f"{up}assets/img/"
     title = game_title(g).replace("{up}", up)
     pitch = "".join(f"<p>{e(p)}</p>" for p in g["pitch"])
-    facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in g["facts"])
+    facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in g["facts"] + playable(g))
     features = "".join(f"""<div class="feature">
       <figure><img src="{img}{f['image']}" alt="" loading="lazy" width="1600" height="900"></figure>
       <div><h3>{e(f['title'])}</h3><p>{e(f['text'])}</p></div>

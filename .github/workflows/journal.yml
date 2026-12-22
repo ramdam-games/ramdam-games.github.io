@@ -38,27 +38,29 @@ jobs:
           fetch who-let-the-zoo-out "$FOURRIERE_KEY" who-let-the-zoo-out
           fetch floriver "$FLORIVER_KEY" floriver
 
+      - name: Take the last web version of Floriver, and its number
+        shell: bash # stops when either side of the pipe fails
+        run: |
+          made=$(git -C _games/floriver rev-parse --verify --quiet "web^{tree}") || exit 0
+          version=$(git -C _games/floriver log -1 --format=%s web) # Floriver v2.0.0
+          mkdir -p content/playable
+          echo "${version#Floriver v}" > content/playable/floriver.txt
+          if [ "$made" != "$(git rev-parse HEAD:docs/jeux/floriver/jouer)" ]; then
+            rm -r docs/jeux/floriver/jouer
+            mkdir docs/jeux/floriver/jouer
+            GIT_SSH_COMMAND="ssh -i ~/.ssh/key_floriver -o IdentitiesOnly=yes" \
+              git -C _games/floriver archive web | tar -x -C docs/jeux/floriver/jouer
+            echo "MESSAGE=$version is the one people play here" >> "$GITHUB_ENV"
+          fi
+
       - name: Update the journals and rebuild the pages
         run: |
           python tools/sync_journal.py --checkout who-let-the-zoo-out=_games/who-let-the-zoo-out --checkout floriver=_games/floriver
           python tools/build.py
 
-      - name: Take the last web version of Floriver
-        shell: bash # stops when either side of the pipe fails
-        run: |
-          made=$(git -C _games/floriver rev-parse --verify --quiet "web^{tree}") || exit 0
-          if [ "$made" = "$(git rev-parse HEAD:docs/jeux/floriver/jouer)" ]; then
-            exit 0
-          fi
-          rm -r docs/jeux/floriver/jouer
-          mkdir docs/jeux/floriver/jouer
-          GIT_SSH_COMMAND="ssh -i ~/.ssh/key_floriver -o IdentitiesOnly=yes" \
-            git -C _games/floriver archive web | tar -x -C docs/jeux/floriver/jouer
-          echo "MESSAGE=$(git -C _games/floriver log -1 --format=%s web) is the one people play here" >> "$GITHUB_ENV"
-
       - name: Publish if anything changed
         run: |
-          git add content/journal docs
+          git add content docs
           if git diff --cached --quiet; then
             echo "Nothing new in the game repositories."
             exit 0
