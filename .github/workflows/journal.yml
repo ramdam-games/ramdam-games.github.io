@@ -1,3 +1,6 @@
+# Reads the repositories of the games a few times a day: their history fills the journals, and the last
+# web version of Floriver becomes the one people play here. Each tag of the game leaves that version on
+# its branch "web", then wakes this workflow (tools/publish_release.py over there).
 name: Journal
 
 on:
@@ -40,6 +43,19 @@ jobs:
           python tools/sync_journal.py --checkout who-let-the-zoo-out=_games/who-let-the-zoo-out --checkout floriver=_games/floriver
           python tools/build.py
 
+      - name: Take the last web version of Floriver
+        shell: bash # stops when either side of the pipe fails
+        run: |
+          made=$(git -C _games/floriver rev-parse --verify --quiet "web^{tree}") || exit 0
+          if [ "$made" = "$(git rev-parse HEAD:docs/jeux/floriver/jouer)" ]; then
+            exit 0
+          fi
+          rm -r docs/jeux/floriver/jouer
+          mkdir docs/jeux/floriver/jouer
+          GIT_SSH_COMMAND="ssh -i ~/.ssh/key_floriver -o IdentitiesOnly=yes" \
+            git -C _games/floriver archive web | tar -x -C docs/jeux/floriver/jouer
+          echo "MESSAGE=$(git -C _games/floriver log -1 --format=%s web) is the one people play here" >> "$GITHUB_ENV"
+
       - name: Publish if anything changed
         run: |
           git add content/journal docs
@@ -49,5 +65,5 @@ jobs:
           fi
           git config user.name "ramdam-journal"
           git config user.email "ramdam-journal@users.noreply.github.com"
-          git commit -m "Journal updated from the game repositories"
+          git commit -m "${MESSAGE:-Journal updated from the game repositories}"
           git push

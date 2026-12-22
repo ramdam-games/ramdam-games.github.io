@@ -9,7 +9,7 @@ Le site publié est le dossier `docs/`, généré par `tools/build.py` à partir
 - `content/privacy/<jeu>.html` : politique de confidentialité, publiée à l'adresse `/jeux/<jeu>/privacy.html`. Le jeu, AdMob et les boutiques y renvoient, donc cette adresse ne change plus.
 - `docs/app-ads.txt` : la ligne qu'AdMob vérifie avant de payer les publicités de Floriver.
 - `docs/bloomstead/` et `docs/bloomstead-privacy/` : les anciennes adresses de Floriver, qui renvoient vers sa page.
-- `docs/jeux/floriver/jouer/` : la version web de Floriver, copiée telle quelle du dossier `web/` de son dépôt après un export « Web ». La clé `play` de `games.json` affiche le bouton qui y mène.
+- `docs/jeux/floriver/jouer/` : la version web de Floriver. Chaque tag du jeu la laisse sur la branche `web` de son dépôt, et le workflow `Journal` la reprend ici telle quelle. La clé `play` de `games.json` affiche le bouton qui y mène.
 - `tools/prep_media.py` : copie et compresse les captures depuis les projets des jeux. Celles de Floriver se refont d'abord dans le dépôt du jeu, avec `python tools/render_shots.py site build/site --lang fr` puis `godot --path . -s tools/site_islands.gd -- build/site`.
 - `tools/og_cards.py` : les images d'aperçu des liens. Il lui faut le serveur local et Edge.
 
