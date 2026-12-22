@@ -23,7 +23,7 @@ jobs:
       - name: Fetch the game histories (commits only, no files)
         env:
           FOURRIERE_KEY: ${{ secrets.FOURRIERE_READ_KEY }}
-          BLOOMSTEAD_KEY: ${{ secrets.BLOOMSTEAD_READ_KEY }}
+          FLORIVER_KEY: ${{ secrets.BLOOMSTEAD_READ_KEY }}   # the first name of the game
         run: |
           mkdir -p ~/.ssh _games
           ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
@@ -33,11 +33,11 @@ jobs:
               git clone --quiet --bare --filter=blob:none "git@github.com:ramdam-games/$3.git" "_games/$1"
           }
           fetch who-let-the-zoo-out "$FOURRIERE_KEY" who-let-the-zoo-out
-          fetch bloomstead "$BLOOMSTEAD_KEY" bloodstead
+          fetch floriver "$FLORIVER_KEY" floriver
 
       - name: Update the journals and rebuild the pages
         run: |
-          python tools/sync_journal.py --checkout who-let-the-zoo-out=_games/who-let-the-zoo-out --checkout bloomstead=_games/bloomstead
+          python tools/sync_journal.py --checkout who-let-the-zoo-out=_games/who-let-the-zoo-out --checkout floriver=_games/floriver
           python tools/build.py
 
       - name: Publish if anything changed

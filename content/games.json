@@ -12,7 +12,7 @@
     "youtube": "https://www.youtube.com/@RamdamGames",
     "tiktok": "https://www.tiktok.com/@ramdamgames",
     "instagram": "https://www.instagram.com/ramdamgames/",
-    "share": "Studio de jeux indépendant d'une personne, en France. Dans Who Let the Zoo Out, tout le zoo de Poulaillac s'est échappé pendant la fête du village et il faut le rattraper, seul ou jusqu'à quatre. Dans Bloomstead, de petites machines font refleurir un monde éteint, case après case."
+    "share": "Studio de jeux indépendant d'une personne, en France. Dans Who Let the Zoo Out, tout le zoo de Poulaillac s'est échappé pendant la fête du village et il faut le rattraper, seul ou jusqu'à quatre. Dans Floriver, l'eau d'une source fait refleurir des îles du ciel, case après case."
   },
   "games": [
     {
@@ -321,180 +321,98 @@
       }
     },
     {
-      "slug": "bloomstead",
-      "title": "Bloomstead",
-      "theme": "bloomstead",
-      "status": "Version 1.6.4",
-      "status_kind": "live",
-      "genre": "Casse-tête d'automatisation cosy",
-      "short": "Le monde s'est éteint. Pose quelques machines, pour de bon, et laisse ton usine faire refleurir la terre case après case.",
-      "platforms": [
-        "PC",
-        "Android",
-        "Navigateur"
-      ],
+      "slug": "floriver",
+      "former_slugs": ["bloomstead"],
+      "title": "Floriver",
+      "logo": ["floriver/logo.webp", 1104, 512],
+      "theme": "floriver",
+      "status": "En préparation",
+      "status_kind": "dev",
+      "genre": "Casse-tête tranquille",
+      "short": "Les îles du ciel ont séché. Dessine un ruisseau depuis la source et regarde tout refleurir sur son passage.",
+      "play": "jouer/",
+      "platforms": ["Android", "Navigateur"],
       "players": "1 joueur",
       "engine": "Godot 4",
-      "card_image": "bloomstead/hero.jpg",
-      "hero_image": "bloomstead/hero.jpg",
-      "trailer": "https://ramdam-games.github.io/bloomstead/media/bloomstead_trailer.mp4",
-      "trailer_poster": "bloomstead/accueil.jpg",
-      "trailer_credit": "Musique de la bande-annonce : « Wholesome », Kevin MacLeod (incompetech.com), CC BY 4.0.",
+      "card_image": "floriver/accueil.jpg",
+      "hero_island": {
+        "alt": "Une île fleurie du jeu, avec sa source, son ruisseau et son étang.",
+        "friend": "La petite mascotte du jeu, qui rit."
+      },
       "pitch": [
-        "Chaque niveau est une petite énigme d'usine. Un stock de pièces, une clairière fanée. Une pièce posée reste où on l'a mise, et les pièces qu'il reste à la fin sont les étoiles.",
-        "Extracteur sur un cristal, tapis à travers la poussière, floreur au bout de la ligne. Les pousses roulent sur les tapis et l'herbe revient là où l'usine tient. Rater ne coûte rien, on recommence d'un geste."
+        "Pose le doigt sur la source et avance. L'eau te suit, et chaque case mouillée fait fleurir les huit cases qui l'entourent. L'île est gagnée quand elle est couverte de fleurs.",
+        "L'eau est comptée. Il y a de quoi faire le meilleur chemin, plus deux gouttes. Chaque goutte de trop coûte une étoile."
       ],
       "features": [
         {
-          "title": "Lire le terrain",
-          "text": "Les cristaux contiennent la sève, les rochers et les mares dessinent le trajet. Avant de poser, la portée d'une machine s'allume sur les cases qu'elle ferait fleurir.",
-          "image": "bloomstead/prairie.jpg"
+          "title": "Un doigt suffit",
+          "text": "On dessine le ruisseau case après case. Revenir sur ses pas reprend l'eau, autant de fois qu'on veut.",
+          "image": "floriver/prairie.jpg"
         },
         {
-          "title": "Neuf biomes",
-          "text": "Prairie, automne, toundra, crépuscule, jungle, sakura, émeraude, désert et corail. Trente et un niveaux faits main, puis des îles générées à l'infini, toutes solubles.",
-          "image": "bloomstead/sakura.jpg"
+          "title": "De plus en plus corsé",
+          "text": "Chaque monde apporte sa règle, puis la mélange à celles d'avant. Un niveau sur cinq porte un piment, et il le mérite.",
+          "image": "floriver/nuit.jpg"
         },
         {
-          "title": "Une île vivante",
-          "text": "Des mares où pêcher pendant que les tapis tournent, un marchand, des coffres enterrés, une heure dorée, un défi du jour et un jardin libre avec mode photo.",
-          "image": "bloomstead/ile.jpg"
-        },
-        {
-          "title": "La carte du monde",
-          "text": "Les mondes s'enchaînent sur une carte en relief. Neuf types de niveaux changent la règle en route : ateliers fixes, labyrinthes, marées, livraisons, jardins de thé.",
-          "image": "bloomstead/carte.jpg"
+          "title": "Une île par jour",
+          "text": "Une nouvelle île arrive chaque jour, petite le lundi et grande le dimanche. Un classement attend les joueurs qui ont envie de comparer.",
+          "image": "floriver/jour.jpg"
         }
       ],
-      "machines_title": "Neuf machines",
-      "machines": [
-        [
-          "extractor",
-          "Extracteur",
-          "Tire la sève d'un cristal."
-        ],
-        [
-          "belt",
-          "Tapis",
-          "Transporte les pousses."
-        ],
-        [
-          "bloomer",
-          "Floreur",
-          "Fait fleurir quelques cases."
-        ],
-        [
-          "greenhouse",
-          "Serre",
-          "Fait fleurir une large zone."
-        ],
-        [
-          "splitter",
-          "Aiguillage",
-          "Deux sorties."
-        ],
-        [
-          "dynamo",
-          "Dynamo",
-          "Accélère les tapis voisins."
-        ],
-        [
-          "sprinkler",
-          "Arroseur",
-          "Toute une zone d'un coup."
-        ],
-        [
-          "tunnel",
-          "Tunnel",
-          "Passe sous les rochers."
-        ],
-        [
-          "pump",
-          "Pompe",
-          "Sur l'eau, accélère la floraison."
-        ]
+      "worlds_title": "Huit mondes, huit règles",
+      "worlds_lead": "Quinze niveaux dans chacun, et une idée nouvelle à chaque fois.",
+      "worlds": [
+        ["prairie", "Prairie", "Des sources, des rochers et des arbres endormis."],
+        ["lagon", "Lagon", "Un étang se remplit d'un coup et porte l'eau plus loin."],
+        ["jungle", "Jungle", "Des bourgeons géants qui font tout fleurir autour d'eux."],
+        ["desert", "Désert", "Des cactus qui ne veulent pas d'eau à leurs pieds."],
+        ["automne", "Automne", "Des terriers où l'eau entre pour ressortir ailleurs."],
+        ["toundra", "Toundra", "De la glace sur laquelle l'eau glisse sans s'arrêter."],
+        ["sakura", "Cerisiers", "Une rosée qui rend deux gouttes."],
+        ["nuit", "Nuit", "Des fleurs de lune qui demandent deux cases d'eau."]
+      ],
+      "phones_title": "Le ciel suit l'heure",
+      "phones_lead": "La lumière, les sons et la musique changent du matin à la nuit, à l'heure de ton téléphone. C'est le même niveau sur ces quatre images.",
+      "phones": [
+        ["h08", "8 h"],
+        ["h13", "13 h"],
+        ["h19", "19 h"],
+        ["h23", "23 h"]
       ],
       "gallery": [
-        [
-          "accueil",
-          "L'écran d'accueil, la clairière déjà en marche."
-        ],
-        [
-          "prairie",
-          "Une usine dans la prairie."
-        ],
-        [
-          "jungle",
-          "La vague de floraison dans la jungle."
-        ],
-        [
-          "desert",
-          "Le désert."
-        ],
-        [
-          "sakura",
-          "Le monde sakura."
-        ],
-        [
-          "carte",
-          "La carte des niveaux."
-        ],
-        [
-          "jardin",
-          "Le jardin."
-        ],
-        [
-          "ile",
-          "L'île vivante."
-        ]
+        ["titre", "L'accueil, où une petite île s'arrose toute seule"],
+        ["lagon", "Dans le lagon, les étangs portent l'eau"],
+        ["jungle", "Un niveau pimenté de la jungle"],
+        ["desert", "Les cactus du désert gardent leurs distances avec l'eau"],
+        ["automne", "En automne, l'eau passe par les terriers"],
+        ["toundra", "La glace de la toundra emporte le ruisseau"],
+        ["cerisiers", "Les cerisiers en fleurs"],
+        ["nuit", "La nuit, les cactus du désert sont de retour"],
+        ["prairie", "La prairie, le premier monde"],
+        ["carte", "La carte refleurit niveau après niveau"],
+        ["gagne", "Trois étoiles, sans une goutte de trop"]
       ],
       "facts": [
-        [
-          "Joueurs",
-          "1"
-        ],
-        [
-          "Plateformes",
-          "PC, Android, navigateur"
-        ],
-        [
-          "Langues",
-          "Anglais, français"
-        ],
-        [
-          "Moteur",
-          "Godot 4"
-        ],
-        [
-          "Niveaux",
-          "31 faits main, puis à l'infini"
-        ]
-      ],
-      "links": [
-        [
-          "Politique de confidentialité",
-          "https://ramdam-games.github.io/bloomstead/privacy.html"
-        ]
+        ["Joueurs", "1"],
+        ["Plateformes", "Android et navigateur"],
+        ["Langues", "Six, dont le français et l'anglais"],
+        ["Niveaux", "120, puis une île par jour"],
+        ["Prix", "Gratuit, avec des publicités sur Android"],
+        ["Moteur", "Godot 4"],
+        ["Sortie", "Pas encore de date"]
       ],
       "where": [
-        [
-          "PC",
-          "En préparation",
-          "Steam et itch.io. La page Steam arrivera ici dès qu'elle sera en ligne."
-        ],
-        [
-          "Android",
-          "En préparation",
-          "Google Play, entièrement jouable au toucher."
-        ],
-        [
-          "Navigateur",
-          "En préparation",
-          "Le même jeu dans un onglet, sur les portails web."
-        ]
+        ["Android", "En préparation", "La première sortie se fera sur Google Play. Le Discord cherche des testeurs pour les semaines qui précèdent."],
+        ["Navigateur", "Jouable", "Le même jeu sur ordinateur et sur tablette, sans rien installer. La partie est gardée par le navigateur.", "jouer/"],
+        ["iPhone et iPad", "Plus tard", "Après la sortie sur Android."]
+      ],
+      "links": [
+        ["Discord", "https://discord.gg/k4crjTtuuf"],
+        ["Politique de confidentialité", "privacy.html"]
       ],
       "source": {
-        "repo": "ramdam-games/bloodstead",
+        "repo": "ramdam-games/floriver",
         "local": "~/Desktop/Bloomstead",
         "mode": "tags",
         "tag_glob": "v*"

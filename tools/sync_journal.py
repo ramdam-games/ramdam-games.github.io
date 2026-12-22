@@ -2,7 +2,8 @@
 
 Versions come from tags (mode "tags") or from commit days (mode "days").
 feat -> Nouveautés, fix -> Corrections, perf/style/ui/ux -> Améliorations,
-everything else is counted as technical work. A version marked "edited"
+everything else is counted as technical work, and so are the lines that speak
+of the workshop (secrets, files, names in the code). A version marked "edited"
 was rewritten by hand and is never touched again; history older than the
 newest edited version is left as it is.
 
@@ -20,6 +21,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
           "septembre", "octobre", "novembre", "décembre"]
 SUBJECT = re.compile(r"^(?P<type>[a-z]+)(\([^)]*\))?!?:\s*(?P<text>.+)$", re.I)
+WORKSHOP = re.compile(
+    r"(?i)(password|passwd|token|secret|credential|keystore|certificat|autoplay|\b(bot|workflow|github|gradle|sdk|ci)\b"
+    r"|\b[a-z]:[\\/]|\b[\w-]+\.(gd|cs|py|json|md|yml|cfg|txt|html|png|pem|exe|zip|wasm|aab|apk)\b)")
+CODE_NAME = re.compile(r"\b(?:[A-Z][a-z0-9]+){2,}\b|\b_?[a-z0-9]+(?:_[a-z0-9]+)+\b")
 BUCKET = {"feat": "new", "fix": "fixed", "perf": "improved", "style": "improved", "ui": "improved", "ux": "improved"}
 
 
@@ -53,6 +58,9 @@ def classify(items):
             entry["tech"] += 1
             continue
         text = clean(m.group("text"))
+        if WORKSHOP.search(text) or CODE_NAME.search(text):
+            entry["tech"] += 1
+            continue
         if text.lower() in seen:
             continue
         seen.add(text.lower())

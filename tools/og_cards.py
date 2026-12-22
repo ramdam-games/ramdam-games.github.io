@@ -6,6 +6,7 @@ Run it again after a change to a page opening, then tools/build.py so the image 
 import os
 import subprocess
 import tempfile
+import time
 
 from PIL import Image
 
@@ -17,18 +18,29 @@ CARDS = {
     "home": "index.html",
     "who-let-the-zoo-out": "jeux/who-let-the-zoo-out/index.html",
 }
-CAPSULES = {"bloomstead": os.path.join(ROOT, "docs", "assets", "img", "bloomstead", "main_capsule.png")}
+COVERS = {"floriver": os.path.expanduser("~/Desktop/Bloomstead/media/store/web_wide.jpg")}   # tools/render_shots.py of the game
 
 
 def shoot(url, path):
-    subprocess.run([EDGE, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=9000",
-                    "--window-size=1440,1000", f"--screenshot={path}", url], check=True, capture_output=True)
+    # a profile of its own, or an open Edge window takes the order and no picture comes
+    subprocess.run([EDGE, "--headless=new", f"--user-data-dir={path}.profile", "--no-first-run", "--disable-gpu",
+                    "--hide-scrollbars", "--virtual-time-budget=9000", "--window-size=1440,1000",
+                    f"--screenshot={path}", url], check=True, capture_output=True)
+    # Edge may answer before the picture is written
+    size = -1
+    for _ in range(60):
+        now = os.path.getsize(path) if os.path.exists(path) else 0
+        if now and now == size:
+            return
+        size = now
+        time.sleep(.5)
+    raise SystemExit(f"no picture of {url}")
 
 
 def main():
     out = os.path.join(ROOT, "docs", "assets", "og")
     os.makedirs(out, exist_ok=True)
-    with tempfile.TemporaryDirectory() as tmp:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         for name, rel in CARDS.items():
             raw = os.path.join(tmp, name + ".png")
             shoot(BASE + rel, raw)
@@ -38,12 +50,12 @@ def main():
             card = im.crop((0, top, 1440, top + height)).resize((1200, 630), Image.LANCZOS)
             card.save(os.path.join(out, name + ".jpg"), "JPEG", quality=88, optimize=True, progressive=True)
             print(name, "ok")
-    for name, src in CAPSULES.items():
+    for name, src in COVERS.items():
         im = Image.open(src).convert("RGB")
         im = im.resize((1200, round(im.height * 1200 / im.width)), Image.LANCZOS)
-        top = im.height - 630
+        top = (im.height - 630) // 2
         im.crop((0, top, 1200, top + 630)).save(os.path.join(out, name + ".jpg"), "JPEG", quality=88, optimize=True, progressive=True)
-        print(name, "ok (capsule)")
+        print(name, "ok (cover)")
 
 
 if __name__ == "__main__":

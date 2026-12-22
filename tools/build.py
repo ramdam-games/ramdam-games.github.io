@@ -10,7 +10,7 @@ DOCS = os.path.join(ROOT, "docs")
 MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
           "septembre", "octobre", "novembre", "décembre"]
 FONTS = ("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800"
-         "&family=Figtree:wght@400;500;600;700&family=Zilla+Slab:wght@500;700&family=VT323&display=swap")
+         "&family=Figtree:wght@400;500;600;700&family=Zilla+Slab:wght@500;700&display=swap")
 
 e = html.escape
 
@@ -34,7 +34,7 @@ def mark_svg(size=34):
             'm5.8-14h4.2c2.4 0 3.7-1 3.7-2.6 0-1.7-1.3-2.6-3.7-2.6h-4.2z" fill="var(--brand-ink)"/></svg>')
 
 
-def page(*, title, description, body, theme, depth, path, og_image=None, body_class="", root=False):
+def page(*, title, description, body, theme, depth, path, og_image=None, body_class="", root=False, google=True):
     up = "/" if root else "../" * depth
     base = "https://ramdam-games.github.io/"
     og = ""
@@ -47,6 +47,10 @@ def page(*, title, description, body, theme, depth, path, og_image=None, body_cl
             f'<meta property="og:image:alt" content="{e(title)}">',
             f'<meta name="twitter:image" content="{image}">',
         ])
+    fonts = f"""<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{FONTS}">
+""" if google else ""
     return f"""<!doctype html>
 <html lang="fr">
 <head>
@@ -64,10 +68,7 @@ def page(*, title, description, body, theme, depth, path, og_image=None, body_cl
 {og}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS}">
-<link rel="stylesheet" href="{up}assets/site.css?v={asset_version("site.css")}">
+{fonts}<link rel="stylesheet" href="{up}assets/site.css?v={asset_version("site.css")}">
 </head>
 <body class="t-{theme} {body_class}">
 {nav(up)}
@@ -79,7 +80,7 @@ def page(*, title, description, body, theme, depth, path, og_image=None, body_cl
 """
 
 
-THEME_COLORS = {"studio": "#ff5a36", "fourriere": "#e0603a", "bloomstead": "#7ccf4d"}
+THEME_COLORS = {"studio": "#ff5a36", "fourriere": "#e0603a", "floriver": "#7abbec"}
 
 
 def nav(up):
@@ -123,11 +124,23 @@ def status(g):
     return f'<span class="status status-{g["status_kind"]}">{e(g["status"])}</span>'
 
 
+def door(name, state, text, address=""):
+    """A place where the game can be played, with its address once it is open."""
+    link = f'<p><a class="btn" href="{e(address)}">Jouer</a></p>' if address else ""
+    return f"""<div class="door"><h3>{e(name)}</h3><span class="status status-{'live' if address else 'soon'}">{e(state)}</span><p>{e(text)}</p>{link}</div>"""
+
+
 def game_title(g, cls="title"):
-    if g["theme"] == "bloomstead":
-        return f'<h1 class="{cls} title-img"><img src="{{up}}assets/img/bloomstead/logo.png" alt="Bloomstead" width="1600" height="480"></h1>'
+    if g.get("logo"):
+        file, w, h = g["logo"]
+        return f'<h1 class="{cls} title-img"><img src="{{up}}assets/img/{file}" alt="{e(g["title"])}" width="{w}" height="{h}"></h1>'
     top, name = g["sign"]
     return f'<h1 class="{cls} title-sign"><span>{e(top)}</span> {e(name)}</h1>'
+
+
+def version_name(c):
+    """A version from before a game changed its name carries the old one."""
+    return f'{c["name"]} {c["version"]}' if c.get("name") else c["version"]
 
 
 def entry_html(g, c, up, show_game=False):
@@ -137,7 +150,7 @@ def entry_html(g, c, up, show_game=False):
     sid = f'{g["slug"]}-{c["version"].replace(" ", "-").lower()}'
     lang = f' lang="{c["lang"]}"' if c.get("lang") else ""
     parts = [f'<article class="entry t-{g["theme"]}" id="{e(sid)}" data-game="{g["slug"]}">',
-             f'<header>{head}<h3>{e(c["version"])}</h3><time datetime="{c["date"]}">{fr_date(c["date"])}</time></header>']
+             f'<header>{head}<h3>{e(version_name(c))}</h3><time datetime="{c["date"]}">{fr_date(c["date"])}</time></header>']
     for key, label in (("new", "Nouveautés"), ("improved", "Améliorations"), ("fixed", "Corrections")):
         if c.get(key):
             cls = ' class="fix"' if key == "fixed" else ""
@@ -186,7 +199,7 @@ def build_home():
             ("p-autruche back", cast + "autruche.webp", ".45"),
             ("p-bernard", cast + "bernard.webp", "1"),
             ("p-lama", cast + "lama.webp", ".8"),
-            ("p-sprout", "assets/img/bloomstead/mascot.png", ".7"),
+            ("p-mascotte", "assets/img/floriver/mascotte.webp", ".7"),
             ("p-poule", cast + "poule.webp", ".9"),
             ("p-monique", cast + "monique.webp", "1.25"),
             ("p-manchot", cast + "manchot.webp", "1.1"),
@@ -272,7 +285,7 @@ def news_card(g, c, up):
     sid = f'{g["slug"]}-{c["version"].replace(" ", "-").lower()}'
     return f"""<a class="news-card t-{g['theme']}" href="{up}jeux/{g['slug']}/journal.html#{e(sid)}">
       <span class="news-game">{e(g['title'])}</span>
-      <strong>{e(c['version'])}</strong>
+      <strong>{e(version_name(c))}</strong>
       <time datetime="{c['date']}">{fr_date(c['date'])}</time>
       <p>{e(first)}</p>
       <span class="news-count">{count} changement{'s' if count > 1 else ''}</span>
@@ -319,11 +332,19 @@ def build_game(g):
   <div class="block-head"><h2>{e(g['crew_title'])}</h2><p>{e(g['crew_lead'])}</p></div>
   <div class="people">{crew}</div>
 </section>"""
-    if g.get("machines"):
-        tiles = "".join(f"""<figure class="machine"><img src="{img}bloomstead/machines/{k}.png" alt="" loading="lazy" width="100" height="96"><figcaption><strong>{e(n)}</strong><span>{e(d)}</span></figcaption></figure>""" for k, n, d in g["machines"])
+    if g.get("worlds"):
+        tiles = "".join(f"""<figure class="world"><img src="{img}{g['theme']}/ile_{k}.webp" alt="" loading="lazy" width="390" height="480"><figcaption><strong>{e(n)}</strong><span>{e(d)}</span></figcaption></figure>""" for k, n, d in g["worlds"])
+        extra += f"""<section class="sky-band">
+  <div class="wrap block">
+    <div class="block-head"><h2>{e(g['worlds_title'])}</h2><p>{e(g['worlds_lead'])}</p></div>
+    <div class="worlds">{tiles}</div>
+  </div>
+</section>"""
+    if g.get("phones"):
+        shots = "".join(f"""<figure class="phone"><img src="{img}{g['theme']}/{k}.jpg" alt="{e(g['title'])} à {e(n)}" loading="lazy" width="640" height="1138"><figcaption>{e(n)}</figcaption></figure>""" for k, n in g["phones"])
         extra += f"""<section class="wrap block">
-  <div class="block-head"><h2>{e(g['machines_title'])}</h2><p>Elles rejoignent la boîte à outils un niveau après l'autre, chacune avec sa portée et son astuce.</p></div>
-  <div class="machines">{tiles}</div>
+  <div class="block-head"><h2>{e(g['phones_title'])}</h2><p>{e(g['phones_lead'])}</p></div>
+  <div class="phones">{shots}</div>
 </section>"""
 
     folder = g["theme"]
@@ -331,18 +352,25 @@ def build_game(g):
     bigs = next((b for b in range(0, n // 2 + 1) if (n + 3 * b) % 4 == 0), 0)
     big_at = {round(i * n / bigs) for i in range(bigs)} if bigs else set()
     gallery = "".join(f"""<a class="shot{' big' if i in big_at else ''}" href="{img}{folder}/{k}.jpg" data-caption="{e(c)}"><img src="{img}{folder}/thumbs/{k}.jpg" alt="{e(c)}" loading="lazy" width="640" height="360"></a>""" for i, (k, c) in enumerate(g["gallery"]))
-    where = "".join(f"""<div class="door"><h3>{e(p)}</h3><span class="status status-soon">{e(s)}</span><p>{e(t)}</p></div>""" for p, s, t in g["where"])
+    where = "".join(door(*d) for d in g["where"])
     links = "".join(f'<a href="{e(u)}">{e(n)}</a>' for n, u in g.get("links", []))
-    recent = "".join(entry_html(g, c, up) for c in g["changelog"][:2])
-    trailer_btn = '<a class="btn" href="#bande-annonce">Voir la bande-annonce</a>' if g.get("trailer") else '<a class="btn" href="#images">Voir les images</a>'
+    recent = "".join(entry_html(g, c, up) for c in [c for c in g["changelog"] if not c.get("name")][:2])
+    if g.get("play"):
+        first_btn = f'<a class="btn" href="{e(g["play"])}">Jouer dans le navigateur</a>'
+    elif g.get("trailer"):
+        first_btn = '<a class="btn" href="#bande-annonce">Voir la bande-annonce</a>'
+    else:
+        first_btn = '<a class="btn" href="#images">Voir les images</a>'
     if g.get("hero_card"):
         hc = g["hero_card"]
         pops = "".join(f'<img class="pop pop-{i}" src="{img}fourriere/cast/{k}.webp" alt="">' for i, k in enumerate(hc["pops"]))
         hero_open = '<section class="game-hero hero-card">'
         hero_art = f'<figure class="hero-photo"><img class="photo" src="{img}{g["hero_image"]}" alt="{e(hc["alt"])}" width="1600" height="900">{pops}</figure>'
     else:
-        hero_open = f"""<section class="game-hero" style="background-image:url('{img}{g['hero_image']}')">"""
-        hero_art = ""
+        hi = g["hero_island"]
+        clouds = "".join(f'<img class="cloud cloud-{k}" src="{img}{g["theme"]}/nuage{k}.webp" alt="">' for k in range(3))
+        hero_open = f'<section class="game-hero hero-sky">{clouds}'
+        hero_art = f"""<div class="hero-island"><img class="isle" src="{img}{g['theme']}/ile.webp" alt="{e(hi['alt'])}" width="976" height="1200"><img class="friend" src="{img}{g['theme']}/mascotte.webp" alt="{e(hi['friend'])}" width="304" height="420"></div>"""
     body = f"""<main>
 {hero_open}
   <div class="game-hero-in wrap">
@@ -351,7 +379,7 @@ def build_game(g):
     {title}
     <p class="genre">{e(g['genre'])}</p>
     <p class="lead">{e(g['short'])}</p>
-    <div class="hero-actions">{trailer_btn}<a class="btn ghost" href="journal.html">Journal de développement</a></div>
+    <div class="hero-actions">{first_btn}<a class="btn ghost" href="journal.html">Journal de développement</a></div>
     <div class="pane-meta">{status(g)}<ul class="pills">{pills(g)}</ul></div>
   </div>
 </section>
@@ -388,7 +416,7 @@ def build_game(g):
     write(f"jeux/{slug}/index.html", page(title=f"{g['title']} | Ramdam Games", description=g["short"], body=body,
                                          theme=g["theme"], depth=2, path=f"jeux/{slug}/", og_image=f"og/{slug}.jpg"))
 
-    toc = "".join(f'<a href="#{g["slug"]}-{c["version"].replace(" ", "-").lower()}"><strong>{e(c["version"])}</strong><span>{fr_date(c["date"])}</span></a>' for c in g["changelog"])
+    toc = "".join(f'<a href="#{g["slug"]}-{c["version"].replace(" ", "-").lower()}"><strong>{e(version_name(c))}</strong><span>{fr_date(c["date"])}</span></a>' for c in g["changelog"])
     entries = "".join(entry_html(g, c, up) for c in g["changelog"])
     jbody = f"""<main class="wrap journal-page">
   <header class="journal-head">
@@ -431,15 +459,35 @@ def build_404():
                            theme="studio", depth=0, path="404.html", root=True))
 
 
+def build_privacy():
+    """The privacy policy of a game. The game and the stores link to it: its address never changes.
+    Nothing on it comes from outside the site, not even the letters."""
+    for g in DATA["games"]:
+        source = os.path.join(ROOT, "content", "privacy", g["slug"] + ".html")
+        if not os.path.exists(source):
+            continue
+        with open(source, encoding="utf-8") as f:
+            text = f.read()
+        body = f"""<main class="wrap policy">
+  <p class="crumbs"><a href="../../index.html">Ramdam Games</a> <span aria-hidden="true">/</span> <a href="index.html">{e(g['title'])}</a> <span aria-hidden="true">/</span> Confidentialité</p>
+{text}</main>"""
+        write(f"jeux/{g['slug']}/privacy.html", page(
+            title=f"{g['title']} | Privacy policy, politique de confidentialité",
+            description=f"What {g['title']} keeps, what it sends and how to erase it. Ce que le jeu garde, ce qu'il envoie et comment l'effacer.",
+            body=body, theme=g["theme"], depth=2, path=f"jeux/{g['slug']}/privacy.html", og_image=f"og/{g['slug']}.jpg", google=False))
+
+
 def build_redirects():
-    """The Bloomstead site moved from /bloomstead-privacy/ to /bloomstead/: keep the old links alive."""
-    for name in ("index.html", "privacy.html", "versions.html", "game.html"):
-        target = "/bloomstead/" + ("" if name == "index.html" else name)
-        write(f"bloomstead-privacy/{name}", f"""<!doctype html>
+    """The first site of Bloomstead, now Floriver, had an address of its own, and another before it."""
+    pages = {"index.html": "", "privacy.html": "privacy.html", "versions.html": "journal.html", "game.html": ""}
+    for old in ("bloomstead", "bloomstead-privacy"):
+        for name, now in pages.items():
+            target = "/jeux/floriver/" + now
+            write(f"{old}/{name}", f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Bloomstead</title>
+<title>Floriver</title>
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://ramdam-games.github.io{target}">
 <meta http-equiv="refresh" content="0; url={target}">
@@ -500,6 +548,7 @@ def main():
         build_game(g)
     build_journal()
     build_404()
+    build_privacy()
     build_redirects()
     build_moved_games()
     with open(os.path.join(DOCS, "assets", "favicon.svg"), "w", encoding="utf-8") as f:
