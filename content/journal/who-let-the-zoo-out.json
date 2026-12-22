@@ -1,5 +1,21 @@
 [
   {
+    "version": "Build du 22 décembre",
+    "date": "2026-12-22",
+    "new": [
+      "The saved game in a file of its own, with the one before beside it",
+      "Invite friends and join them through Steam",
+      "The pictures of the store page taken in the game itself"
+    ],
+    "improved": [],
+    "fixed": [
+      "The game opens in full screen from its very first picture",
+      "The sign of the zoo clear of its pillars, the keeper down from the roof"
+    ],
+    "tech": 3,
+    "lang": "en"
+  },
+  {
     "version": "Build du 21 décembre",
     "date": "2026-12-21",
     "new": [
