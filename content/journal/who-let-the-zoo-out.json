@@ -170,7 +170,6 @@
     "new": [
       "The cow swings its legs, nods and swings its tail on top of its toy hop",
       "A real loading ramp and a slatted tailgate at the rear of the pound truck",
-      "Tools/make_limbs.py rigs a toy animal from a small settings file",
       "The limbs check sheet shows the ground in side views and a row of close pictures of the joints",
       "The horse swings its legs, nods and swings its tail",
       "Flippers can sweep about the up axis as mirror images, and the labels of the limbs sheet sit on a pale band in the top right corner",
@@ -202,7 +201,6 @@
       "The penguin flaps its wings away from its flanks and nods",
       "The rabbit hops on its front paws, nods and flicks its tail",
       "The kangaroo hops on its long feet, nods and lifts its tail",
-      "Limbs.json gives ToyLimbs the swings of all 25 animals",
       "Russian, Chinese, Japanese and Korean are written in faces the game carries"
     ],
     "improved": [
@@ -247,7 +245,7 @@
       "The plots are chosen after the cameras are placed, with the view of the picture about to be drawn",
       "What is carried, stuck in front of the player, takes the speed of the legs into it away, as a wall does"
     ],
-    "tech": 43,
+    "tech": 45,
     "lang": "en"
   },
   {
@@ -294,7 +292,6 @@
       "Choose the network port with -port",
       "Tour and robot launchers with a -Port option",
       "Walking mesh of the fixed scenery, baked at every rebuild",
-      "Roads file for driving, exported from make_world.py",
       "Sentence tables from the game's own strings, rebuilt each time",
       "The cash turns red when a purchase is refused for want of money"
     ],
@@ -314,7 +311,7 @@
       "What the play-through of the merged copy showed",
       "Hold both games of the two-player robot to 60 pictures a second"
     ],
-    "tech": 6,
+    "tech": 7,
     "lang": "en"
   },
   {
