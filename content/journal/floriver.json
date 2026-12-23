@@ -3,16 +3,19 @@
     "version": "2.1.0",
     "date": "2026-12-23",
     "new": [
-      "The water of the springs runs and splashes",
-      "Poured water stays, a board can be lost, and a chili allows a single brook",
-      "An ad may also come after a lost board"
+      "L'eau versée ne revient plus. On cherche son chemin des yeux, puis on trace.",
+      "Une île peut se perdre. Si la dernière goutte tombe trop tôt, ou si le ruisseau n'a plus où aller, il faut recommencer.",
+      "Sous un piment, un seul ruisseau doit tout arroser sans jamais se diviser. Ces vingt-quatre niveaux sont nouveaux.",
+      "Deux gouttes de réserve sur les dix premiers niveaux, une seule ensuite, et aucune sur le dernier niveau de chaque île.",
+      "Le jeu compte les niveaux gagnés de suite, et trois gouttes peuvent sauver une île presque finie.",
+      "L'eau des sources coule et éclabousse."
     ],
-    "improved": [],
-    "fixed": [
-      "The iOS project carries the number of its version"
+    "improved": [
+      "Le compteur montre toutes les gouttes qui restent.",
+      "Le ruisseau suit mieux un doigt qui coupe les coins."
     ],
-    "tech": 2,
-    "lang": "en"
+    "fixed": [],
+    "edited": true
   },
   {
     "version": "2.0.0",

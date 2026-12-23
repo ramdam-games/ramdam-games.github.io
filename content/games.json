@@ -341,17 +341,17 @@
       },
       "pitch": [
         "Pose le doigt sur la source et avance. L'eau te suit, et chaque case mouillée fait fleurir les huit cases qui l'entourent. L'île est gagnée quand elle est couverte de fleurs.",
-        "L'eau est comptée. Il y a de quoi faire le meilleur chemin, plus deux gouttes. Chaque goutte de trop coûte une étoile."
+        "L'eau est comptée, et celle qui est versée ne revient pas. On regarde l'île, on trouve son chemin, puis on trace. Si la dernière goutte tombe trop tôt, il faut recommencer."
       ],
       "features": [
         {
           "title": "Un doigt suffit",
-          "text": "On dessine le ruisseau case après case. Revenir sur ses pas reprend l'eau, autant de fois qu'on veut.",
+          "text": "On dessine le ruisseau case après case, et il peut repartir de n'importe où sur l'eau.",
           "image": "floriver/prairie.jpg"
         },
         {
           "title": "De plus en plus corsé",
-          "text": "Chaque monde apporte sa règle, puis la mélange à celles d'avant. Un niveau sur cinq porte un piment, et il le mérite.",
+          "text": "Chaque monde apporte sa règle, puis la mélange à celles d'avant. Un niveau sur cinq porte un piment, et là un seul ruisseau doit tout faire sans jamais se diviser.",
           "image": "floriver/nuit.jpg"
         },
         {
