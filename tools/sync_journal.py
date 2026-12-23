@@ -94,13 +94,13 @@ def by_days(path):
 
 def merge(existing, fresh):
     edited = [v for v in existing if v.get("edited")]
-    cutoff = max((v["date"] for v in edited), default="")
+    newest = max(((v["date"], v["version"]) for v in edited), default=("", ""))      # two may come the same day
     keep = {v["version"]: v for v in existing}
     for v in fresh:
         old = keep.get(v["version"])
         if old and old.get("edited"):
             continue
-        if not old and v["date"] <= cutoff:
+        if not old and (v["date"], v["version"]) <= newest:
             continue
         if not (v["new"] or v["improved"] or v["fixed"]):
             continue
