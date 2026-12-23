@@ -1,5 +1,18 @@
 [
   {
+    "version": "2.3.0",
+    "date": "2026-12-23",
+    "new": [
+      "The ranking accepts a level saved three times",
+      "The Google Play folder lists the products to put on sale",
+      "A level that is lost costs a heart, and the shop sells hints, drops and a day of lives"
+    ],
+    "improved": [],
+    "fixed": [],
+    "tech": 2,
+    "lang": "en"
+  },
+  {
     "version": "2.2.0",
     "date": "2026-12-23",
     "new": [
