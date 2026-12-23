@@ -356,7 +356,7 @@
         },
         {
           "title": "Une île par jour",
-          "text": "Une nouvelle île arrive chaque jour, petite le lundi et grande le dimanche. Un classement attend les joueurs qui ont envie de comparer.",
+          "text": "Une nouvelle île arrive chaque jour, douce en début de semaine et corsée le dimanche. Un classement attend les joueurs qui ont envie de comparer.",
           "image": "floriver/jour.jpg"
         }
       ],
@@ -388,7 +388,7 @@
         ["automne", "En automne, l'eau passe par les terriers"],
         ["toundra", "La glace de la toundra emporte le ruisseau"],
         ["cerisiers", "Les cerisiers en fleurs"],
-        ["nuit", "La nuit, les cactus du désert sont de retour"],
+        ["nuit", "La nuit, les bourgeons de la jungle sont de retour"],
         ["prairie", "La prairie, le premier monde"],
         ["carte", "La carte refleurit niveau après niveau"],
         ["gagne", "Trois étoiles, sans une goutte de trop"]

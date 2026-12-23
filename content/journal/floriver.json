@@ -3,15 +3,16 @@
     "version": "2.2.0",
     "date": "2026-12-23",
     "new": [
-      "The levels are harder from one island to the next, and so is the island of the day",
-      "The ranking still counts what was won on the older boards"
+      "Les niveaux sont plus difficiles. Cent neuf sur cent vingt sont nouveaux, et ils se corsent d'une île à l'autre.",
+      "Passé les premiers niveaux, la première idée suffit rarement. Il faut lire l'île avant de verser l'eau, surtout sous un piment.",
+      "Toutes les îles du jour sont nouvelles, douces en début de semaine et corsées le dimanche."
     ],
     "improved": [
-      "A hint is found two to eight times faster"
+      "L'indice arrive jusqu'à huit fois plus vite.",
+      "Les étoiles déjà gagnées restent acquises, au classement aussi."
     ],
     "fixed": [],
-    "tech": 3,
-    "lang": "en"
+    "edited": true
   },
   {
     "version": "2.1.2",
