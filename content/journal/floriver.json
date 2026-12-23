@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.1.0",
+    "date": "2026-12-23",
+    "new": [
+      "The water of the springs runs and splashes",
+      "Poured water stays, a board can be lost, and a chili allows a single brook",
+      "An ad may also come after a lost board"
+    ],
+    "improved": [],
+    "fixed": [
+      "The iOS project carries the number of its version"
+    ],
+    "tech": 2,
+    "lang": "en"
+  },
+  {
     "version": "2.0.0",
     "date": "2026-12-22",
     "new": [
