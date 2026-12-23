@@ -3,16 +3,17 @@
     "version": "2.1.1",
     "date": "2026-12-23",
     "new": [],
-    "improved": [],
-    "fixed": [
-      "A clumsy finger wastes no more drops, and follows its brook by the edge",
-      "A series saved by three drops is written down at once",
-      "A finger that slides away before it lifts pours nothing",
-      "A thumb that holds the tablet no longer stops the other hand",
-      "The mouse pours no water after the window was left with its button down"
+    "improved": [
+      "Le ruisseau suit un doigt qui longe le bord de l'eau.",
+      "Glisser hors de la case avant de lever le doigt annule la goutte.",
+      "Une main peut tenir la tablette, le pouce sur l'écran, pendant que l'autre joue."
     ],
-    "tech": 0,
-    "lang": "en"
+    "fixed": [
+      "Poser le doigt juste à côté du ruisseau ou frôler un rocher ne gaspille plus de goutte.",
+      "Revenir sur la fenêtre du jeu avec la souris ne verse plus d'eau.",
+      "Une série sauvée par trois gouttes reste sauvée même si l'onglet du navigateur se ferme aussitôt."
+    ],
+    "edited": true
   },
   {
     "version": "2.1.0",
