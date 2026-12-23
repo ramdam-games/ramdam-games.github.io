@@ -1,5 +1,19 @@
 [
   {
+    "version": "2.2.0",
+    "date": "2026-12-23",
+    "new": [
+      "The levels are harder from one island to the next, and so is the island of the day",
+      "The ranking still counts what was won on the older boards"
+    ],
+    "improved": [
+      "A hint is found two to eight times faster"
+    ],
+    "fixed": [],
+    "tech": 3,
+    "lang": "en"
+  },
+  {
     "version": "2.1.2",
     "date": "2026-12-23",
     "new": [],
