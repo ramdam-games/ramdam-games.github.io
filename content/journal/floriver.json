@@ -1,5 +1,16 @@
 [
   {
+    "version": "2.3.1",
+    "date": "2026-12-23",
+    "new": [],
+    "improved": [],
+    "fixed": [
+      "A video that opens too late pays for the next help"
+    ],
+    "tech": 1,
+    "lang": "en"
+  },
+  {
     "version": "2.3.0",
     "date": "2026-12-23",
     "new": [
