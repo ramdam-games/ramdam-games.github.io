@@ -5,10 +5,10 @@
     "new": [],
     "improved": [],
     "fixed": [
-      "A video that opens too late pays for the next help"
+      "Une vidéo qui s'ouvre trop tard n'est plus perdue. Regardée jusqu'au bout, elle paie la prochaine aide.",
+      "Une pub qui se ferme toute seule ne bloque plus la partie."
     ],
-    "tech": 1,
-    "lang": "en"
+    "edited": true
   },
   {
     "version": "2.3.0",
