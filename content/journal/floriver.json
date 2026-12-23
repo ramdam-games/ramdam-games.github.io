@@ -1,5 +1,20 @@
 [
   {
+    "version": "2.1.1",
+    "date": "2026-12-23",
+    "new": [],
+    "improved": [],
+    "fixed": [
+      "A clumsy finger wastes no more drops, and follows its brook by the edge",
+      "A series saved by three drops is written down at once",
+      "A finger that slides away before it lifts pours nothing",
+      "A thumb that holds the tablet no longer stops the other hand",
+      "The mouse pours no water after the window was left with its button down"
+    ],
+    "tech": 0,
+    "lang": "en"
+  },
+  {
     "version": "2.1.0",
     "date": "2026-12-23",
     "new": [
