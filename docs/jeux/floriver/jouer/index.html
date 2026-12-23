@@ -18,9 +18,34 @@ if (Sounds) {
 	};
 }
 
+// starts the game again from its save, as soon as somebody looks at it; false when that has just been done for nothing
+const AGAIN = 20000;
+function startAgain() {
+	let last = 0;
+	try {
+		last = Number(sessionStorage.getItem('again'));
+		sessionStorage.setItem('again', Date.now());
+	} catch { /* a browser that keeps nothing */ }
+	if (Date.now() - last < AGAIN) return false;
+	if (document.hidden) document.addEventListener('visibilitychange', () => location.reload(), { once: true });
+	else location.reload();
+	return true;
+}
+
+// two pages of the game share one save: the one that comes back into view after the other has written reads it again
+if (window.BroadcastChannel) {
+	const pages = new BroadcastChannel('floriver');
+	let behind = false;
+	pages.onmessage = () => { behind = true; };
+	window.wrote = () => pages.postMessage('');
+	const look = () => { if (behind && !document.hidden) location.reload(); };
+	document.addEventListener('visibilitychange', look);
+	window.addEventListener('focus', look);
+}
+
 // on the pages of CrazyGames their SDK starts before the game, which finds there the save of the player
 const PATIENCE = 8000;
-window.portal = { state: '', keeps: false, accounts: false, signedIn: false, name: '' };
+window.portal = { state: '', keeps: false, accounts: false, signedIn: false, name: '', missed: false };
 portal.opens = new Promise((go) => {
 	if (!location.hostname.includes('crazygames')) return go();
 	portal.state = 'loading';
@@ -38,6 +63,7 @@ portal.opens = new Promise((go) => {
 			const user = portal.accounts ? await sdk.user.getUser() : null;
 			portal.signedIn = Boolean(user);
 			portal.name = user?.username ?? '';
+			if (portal.missed && portal.keeps) startAgain();          // the game did not wait, and has no save
 		} catch (e) {
 			if (portal.state !== 'ready') portal.state = 'error';
 		}
@@ -177,6 +203,7 @@ html, body {
 	color: #4a3a30;
 	font: 600 1.05rem/1.4 system-ui, sans-serif;
 	text-align: center;
+	text-wrap: balance;
 }
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
@@ -192,11 +219,41 @@ html, body {
 		</div>
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":8880352,"index.wasm":37700666},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":8916316,"index.wasm":37700666},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const PACK = GODOT_CONFIG.mainPack || `${GODOT_CONFIG.executable}.pck`;
 
 document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--top').trim();
+
+// what the page says when the game cannot speak, in the languages of the game
+const TALKS = ['en', 'fr', 'es', 'pt', 'de', 'it'];
+const SAYS = {
+	old: [
+		'This browser cannot run the game. Please try a recent Chrome, Firefox, Edge or Safari.',
+		'Ce navigateur ne peut pas ouvrir le jeu. Essaie avec un Chrome, Firefox, Edge ou Safari récent.',
+		'Este navegador no puede abrir el juego. Prueba con un Chrome, Firefox, Edge o Safari reciente.',
+		'Este navegador não consegue abrir o jogo. Tente com um Chrome, Firefox, Edge ou Safari recente.',
+		'Dieser Browser kann das Spiel nicht öffnen. Versuch es mit einem neuen Chrome, Firefox, Edge oder Safari.',
+		'Questo browser non riesce ad aprire il gioco. Prova con un Chrome, Firefox, Edge o Safari recente.',
+	],
+	net: [
+		'The game could not be loaded. Please check your connection and reload the page.',
+		"Le jeu n'a pas pu se charger. Vérifie ta connexion et recharge la page.",
+		'No se ha podido cargar el juego. Comprueba tu conexión y recarga la página.',
+		'Não foi possível carregar o jogo. Verifique sua conexão e recarregue a página.',
+		'Das Spiel konnte nicht geladen werden. Prüf deine Verbindung und lade die Seite neu.',
+		'Non è stato possibile caricare il gioco. Controlla la connessione e ricarica la pagina.',
+	],
+	lost: [
+		'The game has lost its picture. Please close this page and open it again.',
+		'Le jeu a perdu son image. Ferme cette page et ouvre-la de nouveau.',
+		'El juego ha perdido su imagen. Cierra esta página y vuelve a abrirla.',
+		'O jogo perdeu sua imagem. Feche esta página e abra de novo.',
+		'Das Spiel hat sein Bild verloren. Schließ diese Seite und öffne sie wieder.',
+		'Il gioco ha perso la sua immagine. Chiudi questa pagina e riaprila.',
+	],
+};
+const talk = Math.max(0, TALKS.indexOf((navigator.language || '').slice(0, 2).toLowerCase()));
 
 (function () {
 	const status = document.getElementById('status');
@@ -208,16 +265,25 @@ document.querySelector('meta[name=theme-color]').content = getComputedStyle(docu
 	document.addEventListener('contextmenu', (e) => e.preventDefault());
 	document.addEventListener('gesturestart', (e) => e.preventDefault());
 
-	function sorry(text, why) {
+	function sorry(what, why) {
 		console.error(why);
 		bar.style.display = 'none';
-		notice.textContent = text;
+		notice.textContent = SAYS[what][talk];
 		notice.style.display = 'block';
 	}
 
+	// A phone may take the graphics away from a page left behind another.
+	document.getElementById('canvas').addEventListener('webglcontextlost', (e) => {
+		e.stopImmediatePropagation();          // Godot would open a box in English
+		if (startAgain()) return;
+		status.classList.remove('gone');
+		document.body.append(status);
+		sorry('lost', 'graphics lost twice');
+	}, true);
+
 	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
 	if (missing.length !== 0) {
-		sorry('This browser cannot run the game. Please try a recent Chrome, Firefox, Edge or Safari.', missing.join('\n'));
+		sorry('old', missing.join('\n'));
 		return;
 	}
 	const engine = new Engine({
@@ -233,10 +299,13 @@ document.querySelector('meta[name=theme-color]').content = getComputedStyle(docu
 			}
 		},
 	});
-	Promise.all([engine.init(GODOT_CONFIG.executable), engine.preloadFile(PACK, PACK), portal.opens]).then(() => engine.start()).then(() => {
+	Promise.all([engine.init(GODOT_CONFIG.executable), engine.preloadFile(PACK, PACK), portal.opens]).then(() => {
+		portal.missed = portal.state === 'loading';
+		return engine.start();
+	}).then(() => {
 		status.classList.add('gone');
 		setTimeout(() => status.remove(), 500);
-	}, (err) => sorry('The game could not be loaded. Please check your connection and reload the page.', err));
+	}, (err) => sorry('net', err));
 }());
 		</script>
 	</body>
