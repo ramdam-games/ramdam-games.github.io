@@ -364,7 +364,7 @@ body.t-floriver .news-card:hover { transform: none; border-color: var(--accent);
   .gallery { grid-template-columns: repeat(2, 1fr); }
   .shot.big { grid-column: span 2; grid-row: auto; }
   .journal { grid-template-columns: 1fr; }
-  .toc { position: static; display: flex; overflow-x: auto; max-height: none; padding-bottom: 6px; }
+  .toc { position: static; display: flex; gap: 26px; overflow-x: auto; max-height: none; padding-bottom: 6px; }
   .toc a { flex: none; }
   .worlds { grid-template-columns: repeat(2, 1fr); }
   .hero-sky .game-hero-in { grid-template-columns: 1fr; }
