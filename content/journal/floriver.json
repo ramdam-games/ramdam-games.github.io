@@ -3,14 +3,14 @@
     "version": "2.3.0",
     "date": "2026-12-23",
     "new": [
-      "The ranking accepts a level saved three times",
-      "The Google Play folder lists the products to put on sale",
-      "A level that is lost costs a heart, and the shop sells hints, drops and a day of lives"
+      "Sur Android, à partir du neuvième niveau, une partie perdue coûte une vie. Elle revient avec le temps ou avec une vidéo, et le jeu prévient avant de recommencer ou de quitter.",
+      "Toujours sur Android, la première victoire sur un niveau à piment donne un indice, et celle du dernier niveau d'une île donne trois gouttes.",
+      "La boutique propose des indices, des gouttes et une journée de vies illimitées. Les 120 niveaux se finissent sans rien acheter.",
+      "Dans un navigateur, il n'y a ni vies ni boutique, et toute l'aide reste gratuite."
     ],
     "improved": [],
     "fixed": [],
-    "tech": 2,
-    "lang": "en"
+    "edited": true
   },
   {
     "version": "2.2.0",
