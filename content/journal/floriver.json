@@ -3,28 +3,21 @@
     "version": "2.4.0",
     "date": "2026-12-28",
     "new": [
-      "Other ad networks can bid for each ad once their accounts exist",
-      "480 levels in 32 worlds, and five islands every weekend",
-      "24 more worlds, with the paintings of the first ones",
-      "Animals, bees, frogs, padlocks, sand and sleeping springs on the islands",
-      "A cloud, a mole and a giant flower for the islands that resist",
-      "A present a day, three missions, star chests and a series of wins",
-      "Petals jump out of what blooms, and a drop that is left opens a giant flower",
-      "A lost island says what can still save it",
-      "The packs of the shop hold powers, and a video is paid back whatever happens",
-      "The ranking counts the new levels and the powers",
-      "The web version brings the far islands while one plays",
-      "The map, the title and the words of a longer voyage",
-      "The trailers are filmed in the game"
+      "Le voyage passe de 120 à 480 niveaux, dans 32 mondes. Les étoiles déjà gagnées sont gardées.",
+      "De nouvelles idées sur les îles, avec des animaux à qui donner à boire, des abeilles, des grenouilles, des cadenas, du sable et des sources endormies.",
+      "Trois pouvoirs pour les îles qui résistent, le nuage, la taupe et la fleur géante. Une victoire avec un pouvoir vaut une étoile.",
+      "Un cadeau par jour, trois missions, des coffres d'étoiles et un voyage de cinq îles chaque week-end. Rien n'est tiré au sort."
     ],
-    "improved": [],
+    "improved": [
+      "Les fleurs s'ouvrent avec plus d'élan, et à la fin d'une île chaque goutte qui reste devient une fleur géante.",
+      "Quand une île est perdue, le jeu dit si un de tes pouvoirs peut encore la sauver.",
+      "Dans un navigateur, les îles lointaines arrivent pendant les premiers niveaux, et le jeu commence aussi vite qu'avant."
+    ],
     "fixed": [
-      "A new answer about ads throws away those chosen under the old one",
-      "A hint always shows a way, from the start when it sees none",
-      "Rain is still water, no cloud takes a way away any more"
+      "Le matin, le soir et la nuit, les reflets du ruisseau suivent de nouveau le courant.",
+      "Même quand le doigt va très vite, une fleur n'éclôt plus avant l'arrivée de l'eau."
     ],
-    "tech": 4,
-    "lang": "en"
+    "edited": true
   },
   {
     "version": "2.3.1",
