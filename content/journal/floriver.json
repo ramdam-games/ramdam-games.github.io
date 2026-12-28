@@ -5,10 +5,10 @@
     "new": [],
     "improved": [],
     "fixed": [
-      "The water is ready before the first drop.",
-      "A stroke goes on to its end when the device stops for a moment."
+      "The brook no longer stops after one square when the phone or the browser is busy.",
+      "The water is ready before your first stroke, and the picture no longer freezes on the first drop."
     ],
-    "tech": 1
+    "edited": true
   },
   {
     "version": "2.4.0",
