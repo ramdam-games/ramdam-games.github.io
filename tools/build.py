@@ -501,22 +501,29 @@ def build_404():
                            theme="studio", depth=0, path="404.html", root=True))
 
 
-def build_privacy():
-    """The privacy policy of a game. The game and the stores link to it: its address never changes.
-    Nothing on it comes from outside the site, not even the letters."""
+def build_policies():
+    """The privacy policy of a game, and the licences of the free software it is made with. The game and
+    the stores link to them: their addresses never change. Nothing on them comes from outside the site,
+    not even the letters."""
     for g in DATA["games"]:
-        source = os.path.join(ROOT, "content", "privacy", g["slug"] + ".html")
-        if not os.path.exists(source):
-            continue
+        t = g["title"]
+        policy(g, "privacy", "Confidentialité", f"{t} | Privacy policy, politique de confidentialité",
+               f"What {t} keeps, what it sends and how to erase it. Ce que le jeu garde, ce qu'il envoie et comment l'effacer.")
+        policy(g, "licences", "Licences", f"{t} | Licences",
+               f"Les logiciels et les polices libres dont {t} est fait, et leurs licences.")
+
+
+def policy(g, name, crumb, title, description):
+    source = os.path.join(ROOT, "content", name, g["slug"] + ".html")
+    if os.path.exists(source):
         with open(source, encoding="utf-8") as f:
             text = f.read()
         body = f"""<main class="wrap policy">
-  <p class="crumbs"><a href="../../index.html">Ramdam Games</a> <span aria-hidden="true">/</span> <a href="index.html">{e(g['title'])}</a> <span aria-hidden="true">/</span> Confidentialité</p>
+  <p class="crumbs"><a href="../../index.html">Ramdam Games</a> <span aria-hidden="true">/</span> <a href="index.html">{e(g['title'])}</a> <span aria-hidden="true">/</span> {crumb}</p>
 {text}</main>"""
-        write(f"jeux/{g['slug']}/privacy.html", page(
-            title=f"{g['title']} | Privacy policy, politique de confidentialité",
-            description=f"What {g['title']} keeps, what it sends and how to erase it. Ce que le jeu garde, ce qu'il envoie et comment l'effacer.",
-            body=body, theme=g["theme"], depth=2, path=f"jeux/{g['slug']}/privacy.html", og_image=f"og/{g['slug']}.jpg", google=False))
+        write(f"jeux/{g['slug']}/{name}.html", page(
+            title=title, description=description, body=body, theme=g["theme"], depth=2,
+            path=f"jeux/{g['slug']}/{name}.html", og_image=f"og/{g['slug']}.jpg", google=False))
 
 
 def build_redirects():
@@ -604,7 +611,7 @@ def main():
         build_game(g)
     build_journal()
     build_404()
-    build_privacy()
+    build_policies()
     build_redirects()
     build_moved_games()
     build_sitemap()

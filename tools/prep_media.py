@@ -32,10 +32,12 @@ FOURRIERE_SHOTS = {
     "carte": "Shots/ending1/tour_c1_map.png",
 }
 
-# taken by the game: tools/render_shots.py site build/site --lang fr, then tools/site_islands.gd
-FLORIVER_SHOTS = ("titre", "prairie", "lagon", "jungle", "desert", "automne", "toundra", "cerisiers", "nuit", "carte", "gagne", "jour")
+# taken by the game: tools/render_shots.py site build/site --lang fr, then tools/site_islands.tscn
+FLORIVER_SHOTS = ("titre", "prairie", "lagon", "clairiere", "jungle", "desert", "automne", "toundra", "cerisiers", "nuit", "pouvoirs",
+                  "missions", "carte", "gagne", "jour")
 FLORIVER_HOURS = ("h08", "h13", "h19", "h23")
-FLORIVER_ISLANDS = ("prairie", "lagon", "jungle", "desert", "automne", "toundra", "sakura", "nuit")
+FLORIVER_ISLANDS = ("prairie", "lagon", "clairiere", "jungle", "verger", "desert", "marais", "automne", "tresor", "toundra", "dunes",
+                    "sakura", "geysers", "nuit", "corail", "etoiles")
 
 
 def save_jpg(src, dst, width):

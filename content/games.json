@@ -333,6 +333,7 @@
       "play": "jouer/",
       "platforms": ["Android", "Navigateur"],
       "players": "1 joueur",
+      "languages": ["en", "fr", "es", "pt", "de", "it"],
       "engine": "Godot 4",
       "card_image": "floriver/accueil.jpg",
       "hero_island": {
@@ -351,26 +352,39 @@
         },
         {
           "title": "De plus en plus corsé",
-          "text": "Chaque monde apporte sa règle, puis la mélange à celles d'avant. Un niveau sur cinq porte un piment, et là un seul ruisseau doit tout faire sans jamais se diviser.",
+          "text": "Les quatorze premiers mondes apportent chacun leur règle, puis les autres les mélangent. Un niveau sur cinq porte un piment, et là un seul ruisseau doit tout faire sans jamais se diviser.",
           "image": "floriver/nuit.jpg"
         },
         {
+          "title": "Trois pouvoirs",
+          "text": "Un nuage arrose une case, une taupe enlève un rocher, une fleur géante fait fleurir un grand carré. Ils se gagnent en jouant, et une victoire avec leur aide vaut une seule étoile.",
+          "image": "floriver/pouvoirs.jpg"
+        },
+        {
           "title": "Une île par jour",
-          "text": "Une nouvelle île arrive chaque jour, douce en début de semaine et corsée le dimanche. Un classement attend les joueurs qui ont envie de comparer.",
+          "text": "Une nouvelle île arrive chaque jour, douce en début de semaine et corsée le dimanche, avec un cadeau et trois missions. Sur Android, un classement attend les joueurs qui ont envie de comparer.",
           "image": "floriver/jour.jpg"
         }
       ],
-      "worlds_title": "Huit mondes, huit règles",
-      "worlds_lead": "Quinze niveaux dans chacun, et une idée nouvelle à chaque fois.",
+      "worlds_title": "32 mondes, 480 niveaux",
+      "worlds_lead": "Quatorze mondes apportent chacun une idée. Les dix-huit autres les mélangent, comme le Corail et les Étoiles.",
       "worlds": [
         ["prairie", "Prairie", "Des sources, des rochers et des arbres endormis."],
         ["lagon", "Lagon", "Un étang se remplit d'un coup et porte l'eau plus loin."],
+        ["clairiere", "Clairière", "Des animaux assoiffés que l'eau doit rejoindre."],
         ["jungle", "Jungle", "Des bourgeons géants qui font tout fleurir autour d'eux."],
+        ["verger", "Verger", "Des abeilles qui font fleurir toute leur ligne et leur colonne."],
         ["desert", "Désert", "Des cactus qui ne veulent pas d'eau à leurs pieds."],
+        ["marais", "Marais", "Des grenouilles qui sautent une case avec l'eau."],
         ["automne", "Automne", "Des terriers où l'eau entre pour ressortir ailleurs."],
+        ["tresor", "Trésor", "Des cadenas qui s'ouvrent grâce aux gouttes dorées."],
         ["toundra", "Toundra", "De la glace sur laquelle l'eau glisse sans s'arrêter."],
+        ["dunes", "Dunes", "Du sable qui boit deux gouttes."],
         ["sakura", "Cerisiers", "Une rosée qui rend deux gouttes."],
-        ["nuit", "Nuit", "Des fleurs de lune qui demandent deux cases d'eau."]
+        ["geysers", "Geysers", "Des sources endormies qui coulent une fois fleuries."],
+        ["nuit", "Nuit", "Des fleurs de lune qui demandent deux cases d'eau."],
+        ["corail", "Corail", "Des grenouilles et des abeilles sur les mêmes îles."],
+        ["etoiles", "Étoiles", "Le dernier monde, avec des sources endormies, des terriers et des cadenas."]
       ],
       "phones_title": "Le ciel suit l'heure",
       "phones_lead": "La lumière, les sons et la musique changent du matin à la nuit, à l'heure de ton téléphone. C'est le même niveau sur ces quatre images.",
@@ -383,6 +397,7 @@
       "gallery": [
         ["titre", "L'accueil, où une petite île s'arrose toute seule"],
         ["lagon", "Dans le lagon, les étangs portent l'eau"],
+        ["clairiere", "Dans la clairière, tous les animaux doivent boire"],
         ["jungle", "Un niveau pimenté de la jungle"],
         ["desert", "Les cactus du désert gardent leurs distances avec l'eau"],
         ["automne", "En automne, l'eau passe par les terriers"],
@@ -390,21 +405,23 @@
         ["cerisiers", "Les cerisiers en fleurs"],
         ["nuit", "La nuit, les bourgeons de la jungle sont de retour"],
         ["prairie", "La prairie, le premier monde"],
+        ["pouvoirs", "La fleur géante montre ce qu'elle va faire fleurir"],
+        ["missions", "Trois missions par jour mènent à un coffre"],
         ["carte", "La carte refleurit niveau après niveau"],
-        ["gagne", "Trois étoiles, sans une goutte de trop"]
+        ["gagne", "Une île gagnée, la goutte qui reste devient une fleur géante"]
       ],
       "facts": [
         ["Joueurs", "1"],
         ["Plateformes", "Android et navigateur"],
         ["Langues", "Six, dont le français et l'anglais"],
-        ["Niveaux", "120, puis une île par jour"],
+        ["Niveaux", "480, puis une île par jour"],
         ["Prix", "Gratuit, avec pubs et achats sur Android"],
         ["Moteur", "Godot 4"],
         ["Sortie sur Android", "Pas encore de date"]
       ],
       "where": [
         ["Android", "En préparation", "La première sortie se fera sur Google Play. Le Discord cherche des testeurs pour les semaines qui précèdent."],
-        ["Navigateur", "Jouable", "Le même jeu sur ordinateur et sur tablette, sans rien installer. La partie est gardée par le navigateur.", "jouer/"],
+        ["Navigateur", "Jouable", "Tous les niveaux sur ordinateur et sur tablette, sans rien installer. La partie est gardée par le navigateur.", "jouer/"],
         ["iPhone et iPad", "Plus tard", "Après la sortie sur Android."]
       ],
       "links": [

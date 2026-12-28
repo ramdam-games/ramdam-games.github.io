@@ -338,6 +338,8 @@ body.t-floriver .news-card:hover { transform: none; border-color: var(--accent);
 .policy-text .mail { font-weight: 700; overflow-wrap: anywhere; }
 .policy-text ul { padding-left: 22px; }
 .policy-text li { margin-bottom: 8px; }
+.policy-text pre { margin: 0 0 1em; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.policy-text summary { padding: 6px 0; font-weight: 700; cursor: pointer; }
 .short { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 24px 12px; margin: 24px 0; }
 
 /* ---------- footer ---------- */
