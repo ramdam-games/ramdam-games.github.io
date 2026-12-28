@@ -313,7 +313,7 @@ def card(g):
         "@type": "VideoGame",
         "name": g["title"],
         "url": f"{BASE}jeux/{g['slug']}/",
-        "description": " ".join([g["short"], *g["pitch"]]),
+        "description": " ".join([g.get("search_text", g["short"]), *g["pitch"]]),
         "image": f"{BASE}assets/og/{g['slug']}.jpg",
         "genre": g["genre"],
         "gamePlatform": [d[0] for d in g["where"] if len(d) > 3] or g["platforms"],      # where it is out already
@@ -455,7 +455,8 @@ def build_game(g):
   <figure><img alt=""><figcaption></figcaption></figure>
   <button class="lb-next" type="button" aria-label="Image suivante">›</button>
 </dialog>"""
-    write(f"jeux/{slug}/index.html", page(title=f"{g['title']} | Ramdam Games", description=g["short"], body=body,
+    write(f"jeux/{slug}/index.html", page(title=f"{g.get('search_title', g['title'])} | Ramdam Games",
+                                         description=g.get("search_text", g["short"]), body=body,
                                          theme=g["theme"], depth=2, path=f"jeux/{slug}/", og_image=f"og/{slug}.jpg", card=card(g)))
 
     toc = "".join(f'<a href="#{g["slug"]}-{c["version"].replace(" ", "-").lower()}"><strong>{e(version_name(c))}</strong><span>{fr_date(c["date"])}</span></a>' for c in g["changelog"])
