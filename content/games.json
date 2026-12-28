@@ -368,6 +368,9 @@
           "image": "floriver/jour.jpg"
         }
       ],
+      "trailer": "../../assets/video/floriver.mp4",
+      "trailer_poster": "floriver/bande_annonce.jpg",
+      "trailer_credit": "Filmé dans le jeu, avec sa musique et ses sons.",
       "worlds_title": "32 mondes, 480 niveaux",
       "worlds_lead": "Quatorze mondes apportent chacun une idée. Les dix-huit autres les mélangent, comme le Corail et les Étoiles.",
       "worlds": [

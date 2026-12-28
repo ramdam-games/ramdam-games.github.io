@@ -15,6 +15,7 @@ Le site publié est le dossier `docs/`, généré par `tools/build.py` à partir
 - `docs/bloomstead/` et `docs/bloomstead-privacy/` : les anciennes adresses de Floriver, qui renvoient vers sa page.
 - `docs/jeux/floriver/jouer/` : la version web de Floriver. Chaque tag du jeu la laisse sur la branche `web` de son dépôt, et le workflow `Journal` la reprend ici telle quelle. La clé `play` de `games.json` affiche le bouton qui y mène.
 - `tools/prep_media.py` : copie et compresse les captures depuis les projets des jeux. Celles de Floriver se refont d'abord dans le dépôt du jeu, avec `python tools/render_shots.py site build/site --lang fr` puis `godot --path . tools/site_islands.tscn -- build/site`.
+- `docs/assets/video/floriver.mp4` : la bande-annonce de Floriver, tournée dans le dépôt du jeu avec `python tools/trailer.py tour --shape wide --lang fr`, puis réduite en 1280 par 720. Les clés `trailer`, `trailer_poster` et `trailer_credit` de `games.json` l'affichent.
 - `tools/og_cards.py` : les images d'aperçu des liens. Il lui faut le serveur local et Edge.
 
 En local :
