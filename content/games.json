@@ -21,10 +21,7 @@
         "la-fourriere"
       ],
       "title": "Who Let the Zoo Out",
-      "sign": [
-        "Who Let the",
-        "Zoo Out"
-      ],
+      "logo": ["fourriere/logo.webp", 1110, 640],
       "theme": "fourriere",
       "status": "En développement",
       "status_kind": "dev",

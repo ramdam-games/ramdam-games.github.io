@@ -178,11 +178,8 @@ def door(name, state, text, address="", play="Jouer"):
 
 
 def game_title(g, cls="title"):
-    if g.get("logo"):
-        file, w, h = g["logo"]
-        return f'<h1 class="{cls} title-img"><img src="{{up}}assets/img/{file}" alt="{e(g["title"])}" width="{w}" height="{h}"></h1>'
-    top, name = g["sign"]
-    return f'<h1 class="{cls} title-sign"><span>{e(top)}</span> {e(name)}</h1>'
+    file, w, h = g["logo"]
+    return f'<h1 class="{cls} title-img"><img src="{{up}}assets/img/{file}" alt="{e(g["title"])}" width="{w}" height="{h}"></h1>'
 
 
 def version_name(c):

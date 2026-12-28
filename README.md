@@ -19,6 +19,7 @@ Le site publié est le dossier `docs/`, généré par `tools/build.py` à partir
 - `docs/assets/video/floriver.mp4` : la bande-annonce de Floriver, tournée dans le dépôt du jeu avec `python tools/trailer.py tour --shape wide --lang fr`, puis réduite en 1280 par 720. Les clés `trailer`, `trailer_poster` et `trailer_credit` de `games.json` l'affichent.
 - `docs/assets/video/floriver_en.mp4` et `docs/assets/img/floriver/en/` : la même bande-annonce et les mêmes captures en anglais (`--lang en`), pour la page anglaise.
 - `docs/assets/img/fourriere/en/` : les captures de Who Let the Zoo Out, montrées sur ses deux pages. Le jeu y est en anglais, et la page française le dit. Ce sont dix de celles préparées pour sa page Steam (les quatre autres montrent la pêche, les toboggans et les tartes, dont la page ne parle pas). Les cartes de l'accueil en viennent aussi, `fourriere/accueil.jpg` pour le français (Bernard sur la place, sans mot anglais) et `fourriere/en/accueil.jpg` pour l'anglais (Bernard sur la mairie). La fonction `fourriere_steam()` de `tools/prep_media.py` refait le tout, sans lancer le reste.
+- `docs/assets/img/fourriere/logo.webp` : l'enseigne de l'écran titre de Who Let the Zoo Out, montrée à la place du titre sur les deux accueils et les deux pages du jeu. La fonction `fourriere_logo()` la refait depuis le projet du jeu.
 - `tools/og_cards.py` : les images d'aperçu des liens. Il lui faut le serveur local et Edge. Des noms après la commande ne refont que ces images, par exemple `en/home`.
 
 En local :

@@ -81,6 +81,11 @@ def from_atlas(name, sprite):
     return Image.open(os.path.join(folder, name + ".png")).convert("RGBA").crop((x, y, x + w, y + h))
 
 
+def fourriere_logo():
+    """The wooden sign of the title screen, the name of the game on every page."""
+    save_webp_alpha(os.path.join(FOURRIERE, "Assets", "Game", "UI", "title_logo_sign.png"), os.path.join(OUT, "fourriere", "logo.webp"), 640, tight=True)
+
+
 def fourriere_steam():
     """The pictures of the page of the game, then the one of each home page."""
     out = os.path.join(OUT, "fourriere", "en")
@@ -190,6 +195,7 @@ def main():
         src = os.path.join(FOURRIERE, rel)
         save_jpg(src, os.path.join(OUT, "fourriere", name + ".jpg"), 1600)
         save_jpg(src, os.path.join(OUT, "fourriere", "thumbs", name + ".jpg"), 640)
+    fourriere_logo()
     fourriere_steam()
     floriver()
     if CUTOUTS:
