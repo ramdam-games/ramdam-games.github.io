@@ -32,7 +32,8 @@ FOURRIERE_SHOTS = {
     "carte": "Shots/ending1/tour_c1_map.png",
 }
 
-# taken by the game: tools/render_shots.py site build/site --lang fr, then tools/site_islands.tscn
+# taken by the game: tools/render_shots.py site build/site --lang fr, then tools/site_islands.tscn,
+# and tools/render_shots.py site build/site_en --lang en for the page in English
 FLORIVER_SHOTS = ("titre", "prairie", "lagon", "clairiere", "jungle", "desert", "automne", "toundra", "cerisiers", "nuit", "pouvoirs",
                   "missions", "carte", "gagne", "jour")
 FLORIVER_HOURS = ("h08", "h13", "h19", "h23")
@@ -66,14 +67,19 @@ def from_atlas(name, sprite):
     return Image.open(os.path.join(folder, name + ".png")).convert("RGBA").crop((x, y, x + w, y + h))
 
 
-def floriver():
-    out = os.path.join(OUT, "floriver")
-    shots = os.path.join(FLORIVER, "build", "site")
+def floriver_shots(shots, out):
     for name in FLORIVER_SHOTS:
         save_jpg(os.path.join(shots, name + ".jpg"), os.path.join(out, name + ".jpg"), 1600)
         save_jpg(os.path.join(shots, name + ".jpg"), os.path.join(out, "thumbs", name + ".jpg"), 640)
     for name in FLORIVER_HOURS:
         save_jpg(os.path.join(shots, name + ".jpg"), os.path.join(out, name + ".jpg"), 640)
+
+
+def floriver():
+    out = os.path.join(OUT, "floriver")
+    shots = os.path.join(FLORIVER, "build", "site")
+    floriver_shots(shots, out)
+    floriver_shots(shots + "_en", os.path.join(out, "en"))
     for name in FLORIVER_ISLANDS:
         save_webp_alpha(os.path.join(shots, "ile_" + name + ".png"), os.path.join(out, "ile_" + name + ".webp"), 480)
     save_webp_alpha(os.path.join(shots, "ile.png"), os.path.join(out, "ile.webp"), 1200)

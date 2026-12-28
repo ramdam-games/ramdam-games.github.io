@@ -5,6 +5,7 @@ Le site du studio : une page par jeu et le journal de développement de chacun.
 Le site publié est le dossier `docs/`, généré par `tools/build.py` à partir de `content/`.
 
 - `content/games.json` : textes, images et fiches des jeux. `search_title` et `search_text` sont le titre et le résumé que montrent les moteurs de recherche, les assistants et l'aperçu d'un lien.
+- `content/en/<jeu>.json` : les textes de la page anglaise d'un jeu, publiée à l'adresse `/en/games/<jeu>/`. Ce qui n'y est pas est repris de `games.json`, donc un texte changé là-bas se change aussi ici. `content/en/site.json` donne l'anglais des mots écrits dans `tools/build.py` (menu, titres, boutons).
 - `content/journal/<jeu>.json` : notes de version. Le workflow `Journal` les remplit tout seul toutes les deux heures à partir des commits des dépôts des jeux (`feat` donne une nouveauté, `fix` une correction, `perf`, `style`, `ui` et `ux` une amélioration, le reste compte comme technique). Une version marquée `"edited": true` a été réécrite à la main et n'est plus touchée.
 - `content/playable/<jeu>.txt` : le numéro de la version jouée dans le navigateur, écrit par le workflow `Journal` à chaque tag et montré sur la page du jeu.
 - `content/privacy/<jeu>.html` : politique de confidentialité, publiée à l'adresse `/jeux/<jeu>/privacy.html`. Le jeu, AdMob et les boutiques y renvoient, donc cette adresse ne change plus.
@@ -16,6 +17,7 @@ Le site publié est le dossier `docs/`, généré par `tools/build.py` à partir
 - `docs/jeux/floriver/jouer/` : la version web de Floriver. Chaque tag du jeu la laisse sur la branche `web` de son dépôt, et le workflow `Journal` la reprend ici telle quelle. La clé `play` de `games.json` affiche le bouton qui y mène.
 - `tools/prep_media.py` : copie et compresse les captures depuis les projets des jeux. Celles de Floriver se refont d'abord dans le dépôt du jeu, avec `python tools/render_shots.py site build/site --lang fr` puis `godot --path . tools/site_islands.tscn -- build/site`.
 - `docs/assets/video/floriver.mp4` : la bande-annonce de Floriver, tournée dans le dépôt du jeu avec `python tools/trailer.py tour --shape wide --lang fr`, puis réduite en 1280 par 720. Les clés `trailer`, `trailer_poster` et `trailer_credit` de `games.json` l'affichent.
+- `docs/assets/video/floriver_en.mp4` et `docs/assets/img/floriver/en/` : la même bande-annonce et les mêmes captures en anglais (`--lang en`), pour la page anglaise.
 - `tools/og_cards.py` : les images d'aperçu des liens. Il lui faut le serveur local et Edge.
 
 En local :
