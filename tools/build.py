@@ -18,7 +18,10 @@ e = html.escape
 
 def asset_version(name):
     with open(os.path.join(DOCS, "assets", name), "rb") as f:
-        return hashlib.sha1(f.read()).hexdigest()[:8]
+        data = f.read()
+    if name.endswith((".css", ".js")):
+        data = data.replace(b"\r\n", b"\n")          # git writes other line ends on Windows
+    return hashlib.sha1(data).hexdigest()[:8]
 
 
 def fr_date(iso):
