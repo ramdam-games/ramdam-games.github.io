@@ -85,7 +85,8 @@ h1, h2, h3 {
 }
 p { margin: 0 0 1em; text-wrap: pretty; }
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
-.block { padding-top: clamp(56px, 8vw, 104px); }
+/* a link to a block stops with its title clear of the menu, also on a narrow screen where the block has less room above */
+.block { padding-top: clamp(56px, 8vw, 104px); scroll-margin-top: max(0px, 80px - 8vw); }
 .kicker {
   font: 700 13px/1 var(--body-font);
   letter-spacing: .18em;
@@ -130,7 +131,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .nav nav a:hover { color: var(--ink); }
 
 /* ---------- home: game picker ---------- */
-.home-hero { padding-top: clamp(40px, 6vw, 72px); }
+.home-hero { padding-top: clamp(40px, 6vw, 72px); scroll-margin-top: max(0px, 80px - 6vw); }
 .home-head h1, .home-head h2 { font-size: clamp(52px, 9vw, 120px); margin-bottom: .15em; }
 .home-head .lead { margin-bottom: 0; }
 .picker {
