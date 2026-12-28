@@ -226,6 +226,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .hero-photo { margin: 0; position: relative; transform: rotate(2deg); }
 .hero-photo .photo { width: 100%; height: auto; border: 10px solid #fff; border-radius: 14px; box-shadow: 0 40px 70px -30px rgba(20, 30, 60, .55); }
 .hero-photo .pop { position: absolute; height: auto; filter: drop-shadow(0 14px 12px rgba(20, 30, 60, .35)); transform-origin: bottom center; animation: hop 3.2s ease-in-out infinite; }
+@media (min-width: 901px) { .hero-card .lead { padding-right: 24px; } } /* the llama stays clear of the words */
 .pop-0 { width: 24%; left: -9%; bottom: -12%; }
 .pop-1 { width: 15%; right: 6%; bottom: -10%; animation-delay: -1.1s; }
 .pop-2 { width: 15%; right: -6%; top: -16%; animation-delay: -2.2s; }
@@ -361,6 +362,7 @@ body.t-floriver .news-card:hover { transform: none; border-color: var(--accent);
 @media (max-width: 900px) {
   .picker { flex-direction: column; height: auto; min-height: 0; }
   .pane { min-height: 540px; flex: none; }
+  .pane.t-fourriere .pane-body { padding-top: 64px; background: linear-gradient(180deg, rgba(18, 26, 50, 0), rgba(18, 26, 50, .8) 58px); } /* the words climb high in a single column, the dark goes up with them */
   .picker:hover .pane:hover { flex-grow: 0; }
   .feature { grid-template-columns: 1fr; }
   .feature:nth-child(even) figure { order: 0; }
@@ -381,6 +383,7 @@ body.t-floriver .news-card:hover { transform: none; border-color: var(--accent);
   .nav nav { gap: 14px; }
   .brand span { display: none; }
   .pane { min-height: 560px; border-radius: 20px; }
+  .pane.t-fourriere { min-height: 640px; }
   .pane.t-floriver { min-height: 640px; background-size: 100% auto; background-color: #fdf1e3; }
   .pane.t-floriver .pane-shade { background: linear-gradient(180deg, rgba(253, 239, 224, 0) 190px, #fdf1e3 340px); }
   .gallery { gap: 8px; }
@@ -593,4 +596,11 @@ body.t-floriver .news-card:hover { transform: none; border-color: var(--accent);
 @media (max-width: 560px) {
   .ramdam-in { padding-top: 104px; }
   .parade img { height: calc(var(--h, 1) * 50px); margin-right: 22px; }
+}
+
+/* ---------- the menu in English, where the journal says that it is in French ---------- */
+.nav nav small { font-size: 13px; }
+@media (max-width: 560px) {
+  html:lang(en) .nav nav a { position: relative; }
+  .nav nav small { position: absolute; left: 50%; top: 21px; transform: translateX(-50%); font-size: 11px; line-height: 1; white-space: nowrap; }
 }

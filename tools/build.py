@@ -15,6 +15,7 @@ FONTS = ("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght
          "&family=Figtree:wght@400;500;600;700&family=Zilla+Slab:wght@500;700&display=swap")
 LANGUAGES = {"fr": "Français", "en": "English"}
 LOCALES = {"fr": "fr_FR", "en": "en_US"}
+HOMES = {"fr": "", "en": "en/"}                       # where the home page is, in each language
 
 e = html.escape
 
@@ -44,6 +45,20 @@ def addresses(g):
     if g.get("en"):
         out["en"] = f"en/games/{g['slug']}/"
     return out
+
+
+def home(up, lang):
+    return f"{up}{HOMES[lang] or 'index.html'}"
+
+
+def studio(lang):
+    return DATA["studio"] if lang == "fr" else DATA["studio"] | DATA["en"]["studio"]
+
+
+def preview(name, lang):
+    """The picture that a link to a page shows, in the language of the page when tools/og_cards.py made one."""
+    own = f"og/{lang}/{name}.jpg"
+    return own if os.path.exists(os.path.join(DOCS, "assets", own)) else f"og/{name}.jpg"
 
 
 def mark_svg(size=34):
@@ -112,16 +127,14 @@ THEME_COLORS = {"studio": "#ff5a36", "fourriere": "#e0603a", "floriver": "#7abbe
 
 def nav(up, lang="fr", also=None):
     t = words(lang)
-    if lang == "fr":
-        menu = [(f"{up}index.html#jeux", "Jeux"), (f"{up}journal.html", "Journal"), (f"{up}index.html#studio", "Studio")]
-    else:                                              # those pages are only in French, so the menu stays on this one
-        menu = [(f"#{t('bande-annonce')}", t("Bande-annonce")), ("#images", t("Images"))]
+    journal = "Journal" if lang == "fr" else f'Journal <small>({t("en français")})</small>'
+    menu = [(f"{home(up, lang)}#{t('jeux')}", t("Jeux")), (f"{up}journal.html", journal), (f"{home(up, lang)}#studio", "Studio")]
     links = "".join(f'\n      <a href="{address}">{name}</a>' for address, name in menu)
     links += "".join(f'\n      <a href="{up}{address}" lang="{code}" hreflang="{code}">{LANGUAGES[code]}</a>'
                      for code, address in (also or {}).items() if code != lang)
     return f"""<header class="nav">
   <div class="nav-in">
-    <a class="brand" href="{up}index.html">{mark_svg()}<span>Ramdam Games</span></a>
+    <a class="brand" href="{home(up, lang)}">{mark_svg()}<span>Ramdam Games</span></a>
     <nav aria-label="{t("Navigation principale")}">{links}
     </nav>
   </div>
@@ -133,7 +146,7 @@ SOCIALS = (("youtube", "YouTube"), ("tiktok", "TikTok"), ("instagram", "Instagra
 
 def footer(up, lang="fr"):
     t = words(lang)
-    s = DATA["studio"] if lang == "fr" else DATA["studio"] | DATA["en"]["studio"]
+    s = studio(lang)
     games = "".join(f'<a href="{up}{addresses(g)[lang]}index.html">{e(g["title"])}</a>' if lang in addresses(g)
                     else f'<a href="{up}{addresses(g)["fr"]}index.html">{e(g["title"])} ({t("en français")})</a>' for g in DATA["games"])
     socials = "".join(f'<a href="{e(s[k])}">{n}</a>' for k, n in SOCIALS)
@@ -205,27 +218,37 @@ def all_entries():
     return out
 
 
-def build_home():
-    up = ""
+def build_home(lang="fr"):
+    t = words(lang)
+    up = "../" * HOMES[lang].count("/")
+    games = [(g if lang == "fr" else g | g[lang], f"{up}{addresses(g)[lang]}index.html") for g in DATA["games"] if lang in addresses(g)]
     panes = []
-    for i, g in enumerate(DATA["games"]):
+    for g, address in games:
+        journal = f'<a class="btn ghost" href="jeux/{g["slug"]}/journal.html">Journal</a>' if lang == "fr" else ""
         title = game_title(g, "pane-title").replace("{up}", up).replace("<h1", "<h2").replace("</h1>", "</h2>")
-        panes.append(f"""<article class="pane t-{g['theme']}" style="background-image:url('assets/img/{g['card_image']}')">
-      <a class="pane-link" href="jeux/{g['slug']}/index.html" aria-label="{e(g['title'])}"></a>
+        panes.append(f"""<article class="pane t-{g['theme']}" style="background-image:url('{up}assets/img/{g['card_image']}')">
+      <a class="pane-link" href="{address}" aria-label="{e(g['title'])}"></a>
       <div class="pane-shade"></div>
       <div class="pane-body">
         <p class="pane-genre">{e(g['genre'])}</p>
         {title}
         <p class="pane-short">{e(g['short'])}</p>
         <div class="pane-meta">{status(g)}<ul class="pills">{pills(g)}</ul></div>
-        <div class="pane-actions"><a class="btn" href="jeux/{g['slug']}/index.html">Découvrir le jeu</a><a class="btn ghost" href="jeux/{g['slug']}/journal.html">Journal</a></div>
+        <div class="pane-actions"><a class="btn" href="{address}">{t("Découvrir le jeu")}</a>{journal}</div>
       </div>
     </article>""")
-    news = "".join(news_card(g, c, up) for _, g, c in all_entries()[:4])
-    s = DATA["studio"]
+    news = ""                                          # the journal is only in French
+    if lang == "fr":
+        news = f"""
+
+<section class="wrap block">
+  <div class="block-head"><h2>Dernières nouvelles</h2><a class="more" href="journal.html">Tout le journal</a></div>
+  <div class="news">{''.join(news_card(g, c, up) for _, g, c in all_entries()[:4])}</div>
+</section>"""
+    s = studio(lang)
     about = "".join(f"<p>{e(p)}</p>" for p in s["about"])
     n_versions = sum(len(g["changelog"]) for g in DATA["games"])
-    cast = "assets/img/fourriere/cast/"
+    cast = f"{up}assets/img/fourriere/cast/"
     perches = "".join(
         f'<img class="perch {cls}" src="{src}" alt="" style="--d:{d}">'
         for cls, src, d in (
@@ -233,7 +256,7 @@ def build_home():
             ("p-autruche back", cast + "autruche.webp", ".45"),
             ("p-bernard", cast + "bernard.webp", "1"),
             ("p-lama", cast + "lama.webp", ".8"),
-            ("p-mascotte", "assets/img/floriver/mascotte.webp", ".7"),
+            ("p-mascotte", f"{up}assets/img/floriver/mascotte.webp", ".7"),
             ("p-poule", cast + "poule.webp", ".9"),
             ("p-monique", cast + "monique.webp", "1.25"),
             ("p-manchot", cast + "manchot.webp", "1.1"),
@@ -262,9 +285,9 @@ def build_home():
         ("cast/mmepichon", 83, 30, 4, ".7"),
     )
     village = "".join(
-        f'<img src="assets/img/fourriere/{src}.webp" alt="" style="left:{left}%;height:{h}%;z-index:{z};--d:{d};--i:{i}">'
+        f'<img src="{up}assets/img/fourriere/{src}.webp" alt="" style="left:{left}%;height:{h}%;z-index:{z};--d:{d};--i:{i}">'
         for i, (src, left, h, z, d) in enumerate(village_items))
-    games_links = " et dans ".join(f'<a href="jeux/{g["slug"]}/index.html">{e(g["title"])}</a>' for g in DATA["games"])
+    games_links = t(" et dans ").join(f'<a href="{address}">{e(g["title"])}</a>' for g, address in games)
     socials = "".join(f'<a class="btn ghost" href="{e(s[k])}">{n}</a>' for k, n in SOCIALS)
     body = f"""<main>
 <section class="ramdam" aria-label="Ramdam Games">
@@ -274,43 +297,39 @@ def build_home():
       {perches}
       <span class="games" aria-hidden="true">games</span>
     </h1>
-    <p class="ramdam-sub">Studio de jeux indépendant, en France. Tout le zoo s'est échappé ici, dans {games_links}.</p>
-    <a class="ramdam-down" href="#jeux">Voir les jeux</a>
+    <p class="ramdam-sub">{t("Studio de jeux indépendant, en France. Tout le zoo s'est échappé ici, dans")} {games_links}.</p>
+    <a class="ramdam-down" href="#{t("jeux")}">{t("Voir les jeux")}</a>
     <div class="village" aria-hidden="true">{village}</div>
   </div>
   <div class="parade" aria-hidden="true"><div class="parade-track">{parade}</div></div>
 </section>
 
-<section class="home-hero" id="jeux">
+<section class="home-hero" id="{t("jeux")}">
   <div class="home-head wrap">
-    <h2>Les jeux</h2>
-    <p class="lead">Choisis un jeu pour voir ses images, ce qu'on y fait et tout ce qui a changé depuis la dernière version.</p>
+    <h2>{t("Les jeux")}</h2>
+    <p class="lead">{t("Choisis un jeu pour voir ses images, ce qu'on y fait et tout ce qui a changé depuis la dernière version.")}</p>
   </div>
   <div class="picker">
     {''.join(panes)}
   </div>
-</section>
-
-<section class="wrap block">
-  <div class="block-head"><h2>Dernières nouvelles</h2><a class="more" href="journal.html">Tout le journal</a></div>
-  <div class="news">{news}</div>
-</section>
+</section>{news}
 
 <section class="wrap block studio" id="studio">
   <div class="studio-text">
-    <h2>Le studio</h2>
+    <h2>{t("Le studio")}</h2>
     {about}
-    <p class="studio-links"><a class="btn" href="{e(s['discord'])}">Rejoindre le Discord</a><a class="btn ghost" href="{e(s['github'])}">GitHub</a>{socials}</p>
+    <p class="studio-links"><a class="btn" href="{e(s['discord'])}">{t("Rejoindre le Discord")}</a><a class="btn ghost" href="{e(s['github'])}">GitHub</a>{socials}</p>
   </div>
   <dl class="studio-facts">
-    <div><dt>{len(DATA['games'])}</dt><dd>jeux en cours</dd></div>
-    <div><dt>{n_versions}</dt><dd>versions dans le journal</dd></div>
-    <div><dt>2026</dt><dd>année de création</dd></div>
+    <div><dt>{len(DATA['games'])}</dt><dd>{t("jeux en cours")}</dd></div>
+    <div><dt>{n_versions}</dt><dd>{t("versions dans le journal")}</dd></div>
+    <div><dt>2026</dt><dd>{t("année de création")}</dd></div>
   </dl>
 </section>
 </main>"""
-    write("index.html", page(title="Ramdam Games", description=DATA["studio"]["share"],
-                             body=body, theme="studio", depth=0, path="", og_image="og/home.jpg", body_class="home"))
+    write(f"{HOMES[lang]}index.html", page(title="Ramdam Games", description=s["share"], body=body, theme="studio",
+                                           depth=HOMES[lang].count("/"), path=HOMES[lang], og_image=preview("home", lang),
+                                           body_class="home", lang=lang, also=HOMES))
 
 
 def news_card(g, c, up):
@@ -335,20 +354,20 @@ def playable(g, t):
         return [[t("Dans le navigateur"), "Version " + f.read().strip()]]
 
 
-def card(g, address):
+def card(g, address, lang):
     """What the page of a game says, as search engines and assistants read it (schema.org)."""
-    studio = {"@type": "Organization", "name": DATA["studio"]["name"], "url": BASE}
+    maker = {"@type": "Organization", "name": DATA["studio"]["name"], "url": BASE}
     out = {
         "@context": "https://schema.org",
         "@type": "VideoGame",
         "name": g["title"],
         "url": BASE + address,
         "description": " ".join([g.get("search_text", g["short"]), *g["pitch"]]),
-        "image": f"{BASE}assets/og/{g['slug']}.jpg",
+        "image": f"{BASE}assets/{preview(g['slug'], lang)}",
         "genre": g["genre"],
         "gamePlatform": [d[0] for d in g["where"] if len(d) > 3] or g["platforms"],      # where it is out already
-        "author": studio,
-        "publisher": studio,
+        "author": maker,
+        "publisher": maker,
     }
     if g.get("languages"):
         out["inLanguage"] = g["languages"]
@@ -444,7 +463,9 @@ def build_game(g, lang="fr"):
   <div class="entries">{recent}</div>
 </section>"""
     else:                                              # the journal is only in French
-        second_btn = f'<a class="btn ghost" href="#{t("bande-annonce")}">{t("Voir la bande-annonce")}</a>'
+        second_btn = f'<a class="btn ghost" href="{e(DATA["studio"]["discord"])}">{t("Rejoindre le Discord")}</a>'
+        if g.get("play") and g.get("trailer"):
+            second_btn = f'<a class="btn ghost" href="#{t("bande-annonce")}">{t("Voir la bande-annonce")}</a>'
         news = ""
     if g.get("hero_card"):
         hc = g["hero_card"]
@@ -460,7 +481,7 @@ def build_game(g, lang="fr"):
 {hero_open}
   <div class="game-hero-in wrap">
     {hero_art}
-    <p class="crumbs"><a href="{up}index.html">Ramdam Games</a> <span aria-hidden="true">/</span> {e(g['title'])}</p>
+    <p class="crumbs"><a href="{home(up, lang)}">Ramdam Games</a> <span aria-hidden="true">/</span> {e(g['title'])}</p>
     {title}
     <p class="genre">{e(g['genre'])}</p>
     <p class="lead">{e(g['short'])}</p>
@@ -495,8 +516,8 @@ def build_game(g, lang="fr"):
 </dialog>"""
     write(f"{address}index.html", page(title=f"{g.get('search_title', g['title'])} | Ramdam Games",
                                        description=g.get("search_text", g["short"]), body=body,
-                                       theme=g["theme"], depth=address.count("/"), path=address, og_image=f"og/{slug}.jpg",
-                                       card=card(g, address), lang=lang, also=addresses(g)))
+                                       theme=g["theme"], depth=address.count("/"), path=address, og_image=preview(slug, lang),
+                                       card=card(g, address, lang), lang=lang, also=addresses(g)))
     if lang != "fr":
         return
 
@@ -623,7 +644,7 @@ def build_moved_games():
 def build_sitemap():
     """The pages that somebody may look for, with the day of the last version they tell."""
     last = max(g["changelog"][0]["date"] for g in DATA["games"])
-    pages = [("", last), ("journal.html", last)]
+    pages = [*((path, last) for path in HOMES.values()), ("journal.html", last)]
     for g in DATA["games"]:
         for name in ["", "journal.html"] + ([g["play"]] if g.get("play") else []):
             pages.append((f"jeux/{g['slug']}/{name}", g["changelog"][0]["date"]))
@@ -657,6 +678,7 @@ def main():
             with open(english, encoding="utf-8") as f:
                 g["en"] = json.load(f)
     build_home()
+    build_home("en")
     for g in DATA["games"]:
         build_game(g)
         if g.get("en"):

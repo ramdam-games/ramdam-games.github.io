@@ -1,10 +1,27 @@
 {
   "studio": {
-    "tagline": "A one-person independent studio in France."
+    "tagline": "A one-person independent studio in France.",
+    "about": [
+      "Ramdam Games is one person in France who makes games in the evenings and at weekends. The kind you start with friends for one round and leave three hours later.",
+      "Each game has its own page, its pictures and a development journal, which is in French. I use it to note what changes from one version to the next, from big new features to small fixes."
+    ],
+    "share": "A one-person independent game studio in France. In Who Let the Zoo Out, every animal in Poulaillac Zoo got out on the night of the fete and has to be caught, alone or with up to three friends. In Floriver, the water of a spring makes islands in the sky bloom again, square by square."
   },
   "words": {
     "Navigation principale": "Main menu",
     "Jeux": "Games",
+    "jeux": "games",
+    "Studio de jeux indépendant, en France. Tout le zoo s'est échappé ici, dans": "An independent game studio in France. The whole zoo is loose on this page, in",
+    " et dans ": " and in ",
+    "Voir les jeux": "See the games",
+    "Les jeux": "The games",
+    "Choisis un jeu pour voir ses images, ce qu'on y fait et tout ce qui a changé depuis la dernière version.": "Pick a game to see what it looks like and what you do in it.",
+    "Découvrir le jeu": "See the game",
+    "Le studio": "The studio",
+    "Rejoindre le Discord": "Join the Discord",
+    "jeux en cours": "games in the works",
+    "versions dans le journal": "versions in the journal",
+    "année de création": "the year it started",
     "en français": "in French",
     "Suivre": "Follow",
     "Journal de développement": "Development journal (in French)",

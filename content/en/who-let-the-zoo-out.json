@@ -1,0 +1,114 @@
+{
+  "status": "In development",
+  "genre": "Co-op animal catching game",
+  "short": "Poulaillac Zoo emptied out on the night of the fete. You have a landing net, a very old truck and a whole village to put back in order, alone or with up to three friends.",
+  "search_title": "Who Let the Zoo Out, a co-op animal catching game",
+  "search_text": "A whole zoo is loose in a French village. Catch hens, llamas, a lion and a gorilla named Bernard, alone or with up to three friends online. In development for PC.",
+  "players": "1 to 4 players, online",
+  "shots": "fourriere/en",
+  "card_image": "fourriere/en/accueil.jpg",
+  "hero_image": "fourriere/en/mairie.jpg",
+  "hero_card": {
+    "alt": "Bernard the gorilla on the roof of Poulaillac town hall, with three players in front of it.",
+    "pops": ["lama", "poule", "autruche"]
+  },
+  "pitch": [
+    "Poulaillac is a small French village with an old municipal zoo. On the night of the village fete, somebody leaves the gate open. By morning there is a llama on the housing estate, three penguins at the market and a gorilla on the roof of the town hall.",
+    "The court has ruled. You owe community service at the pound until the last animal is back. You start on foot with a landing net and end up with a dart rifle, a lasso and a truck held together with tape."
+  ],
+  "features": [
+    {
+      "title": "Six neighbourhoods, six chapters",
+      "text": "Les Lilas estate, the town centre on market day, the retail park, the leisure lake, the countryside, then the zoo. Each place has its own animals, its own quota and its own shop.",
+      "image": "fourriere/en/vol.jpg"
+    },
+    {
+      "title": "Tools to save up for",
+      "text": "A landing net, a lasso, a dart rifle that puts animals to sleep, a megaphone, a frying pan, swim rings, a portable bush. Dédé the mechanic and the village shops sell them. The mayor's bounties pay for them.",
+      "image": "fourriere/en/vache.jpg"
+    },
+    {
+      "title": "Bosses with a temper",
+      "text": "The ram at the roundabout, Bernard the gorilla on the roof of the town hall, Monique the hippo who has taken over the municipal pool. They spot the nearest player and charge.",
+      "image": "fourriere/en/gorille.jpg"
+    },
+    {
+      "title": "A village that talks",
+      "text": "Josiane at the counter, Mme Pichon and her geranium, the rural policeman and his damage reports. The locals have something to say about everything, mostly about what you should not have done.",
+      "image": "fourriere/en/pichon.jpg"
+    }
+  ],
+  "cast_title": "The runaways",
+  "cast_lead": "Twenty-six species are loose in Poulaillac. Some let you catch them. Others spit.",
+  "cast": [
+    ["bernard", "Bernard", "Gorilla, boss of the town centre"],
+    ["monique", "Monique", "Hippo, boss of the pool"],
+    ["belier", "The ram", "Boss of the roundabout"],
+    ["lama", "Llama", "Spits"],
+    ["autruche", "Ostrich", "Fast"],
+    ["girafe", "Giraffe", "Easy to spot"],
+    ["lion", "Lion", "At the chapel"],
+    ["elephant", "Elephant", "Shopping at the hypermarket"],
+    ["manchot", "Penguin", "At the leisure lake"],
+    ["kangourou", "Kangaroo", "At the retail park"],
+    ["singe", "Monkey", "Picks pockets"],
+    ["zebre", "Zebra", "At the retail park"],
+    ["rhinoceros", "Rhinoceros", "At the toll"],
+    ["panthere", "Panther", "Only at night"],
+    ["tortue", "Giant tortoise", "In no hurry"],
+    ["flamant", "Flamingo", "By the lake"],
+    ["poule", "Hen", "In Les Lilas"],
+    ["cochon", "Pig", "In Les Lilas"],
+    ["mouton", "Sheep", "In Les Lilas"],
+    ["chevre", "Goat", "Eats anything"],
+    ["lapin", "Rabbit", "Everywhere"]
+  ],
+  "people_title": "The locals",
+  "people": [
+    ["maire", "The mayor", "Only thinks about the Village in Bloom jury."],
+    ["josiane", "Josiane", "Town hall secretary and voice of the radio."],
+    ["dede", "Dédé", "Mechanic. Sells the tools and repairs the truck."],
+    ["garde", "The rural policeman", "Writes down all the damage, and how fast the truck goes."],
+    ["mmepichon", "Mme Pichon", "Lost a geranium. Still talks about it."],
+    ["vasseur", "M. Vasseur", "The zoo director. Very, very obliging."]
+  ],
+  "crew_title": "Your colleagues",
+  "crew_lead": "Four more officers are joining the team.",
+  "crew": [
+    ["colosse", "The giant", "His overalls shrank in the wash. He never asked for another pair."],
+    ["maitre-nageur", "The lifeguard", "On leave since Tuesday. He came anyway."],
+    ["peignoir", "The late riser", "Left the house without stopping to get dressed."],
+    ["mascotte", "The mascot", "The costume is from the school fair. Nobody dared to tell him."]
+  ],
+  "gear": [
+    ["epuisette", "The landing net"],
+    ["fusil", "The dart rifle"],
+    ["camionnette", "The truck"]
+  ],
+  "gallery": [
+    ["marche", "A rhinoceros at the market"],
+    ["mairie", "Bernard has climbed onto the town hall"],
+    ["piscine", "Monique has taken over the municipal pool"],
+    ["camion", "Rush hour in Les Lilas"],
+    ["vol", "The town centre on market day"],
+    ["hyper", "An elephant in the hypermarket car park"],
+    ["gorille", "Bernard does not care for frying pans"],
+    ["vache", "The cow did not feel like walking"],
+    ["pichon", "Mme Pichon has something to report"],
+    ["nuit", "The zoo after dark"]
+  ],
+  "facts": [
+    ["Players", "1 to 4, online"],
+    ["Platform", "PC (Windows)"],
+    ["Languages", "Twelve, including English and French"],
+    ["Engine", "Unity"],
+    ["Release", "No date yet"]
+  ],
+  "where": [
+    ["PC", "In development", "The Steam page and its wishlist button will be here as soon as they are online."]
+  ],
+  "links": [
+    ["Discord", "https://discord.gg/k4crjTtuuf"],
+    ["Development journal (in French)", "../../../jeux/who-let-the-zoo-out/journal.html"]
+  ]
+}

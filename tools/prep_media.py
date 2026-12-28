@@ -5,7 +5,7 @@ Sources stay in the game projects; run again after new captures.
 import json
 import os
 import sys
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "assets", "img")
@@ -30,6 +30,20 @@ FOURRIERE_SHOTS = {
     "hyper": "Shots/shops3/tour_shop_ShopMegaphone.png",
     "boss-charge": "Shots/boss3/tour_boss_charge.png",
     "carte": "Shots/ending1/tour_c1_map.png",
+}
+
+# the pictures of the Steam page, where the game is in English: both pages show them. Tools/film.ps1 of the game takes them
+FOURRIERE_STEAM = {
+    "pichon": "1_pichon",
+    "gorille": "2_gorille",
+    "vol": "3_vol",
+    "vache": "4_vache",
+    "piscine": "6_piscine",
+    "hyper": "8_hyper",
+    "camion": "9_camion",
+    "marche": "12_marche",
+    "mairie": "13_mairie",
+    "nuit": "14_nuit",
 }
 
 # taken by the game: tools/render_shots.py site build/site --lang fr, then tools/site_islands.tscn,
@@ -65,6 +79,66 @@ def from_atlas(name, sprite):
     with open(os.path.join(folder, name + ".json"), encoding="utf-8") as f:
         x, y, w, h = json.load(f)["s"][sprite][:4]
     return Image.open(os.path.join(folder, name + ".png")).convert("RGBA").crop((x, y, x + w, y + h))
+
+
+def fourriere_steam():
+    """The pictures of the page of the game, then the one of each home page."""
+    out = os.path.join(OUT, "fourriere", "en")
+    for name, shot in FOURRIERE_STEAM.items():
+        src = os.path.join(FOURRIERE, "Store", "images", f"screenshot_{shot}.png")
+        save_jpg(src, os.path.join(out, name + ".jpg"), 1600)
+        save_jpg(src, os.path.join(out, "thumbs", name + ".jpg"), 640)
+    for make, shot, folder in ((town_hall_card, "13_mairie", out), (square_card, "2_gorille", os.path.dirname(out))):
+        make(os.path.join(FOURRIERE, "Store", "images", f"screenshot_{shot}.png")).save(
+            os.path.join(folder, "accueil.jpg"), "JPEG", quality=86, optimize=True, progressive=True)
+
+
+def fill_from_edges(im, box):
+    """Paint over a part of a plain sky: each point follows the four edges of the box, so that no seam shows."""
+    x0, y0, x1, y1 = box
+    soft = im.crop((x0 - 8, y0 - 8, x1 + 9, y1 + 9)).filter(ImageFilter.GaussianBlur(2))
+    at = lambda x, y: soft.getpixel((x - x0 + 8, y - y0 + 8))
+    corners = at(x0, y0), at(x1, y0), at(x0, y1), at(x1, y1)
+    for y in range(y0, y1 + 1):
+        v = (y - y0) / (y1 - y0)
+        for x in range(x0, x1 + 1):
+            u = (x - x0) / (x1 - x0)
+            im.putpixel((x, y), tuple(
+                round((1 - u) * l + u * r + (1 - v) * t + v * b
+                      - (1 - u) * (1 - v) * tl - u * (1 - v) * tr - (1 - u) * v * bl - u * v * br)
+                for l, r, t, b, tl, tr, bl, br in zip(at(x0, y), at(x1, y), at(x, y0), at(x, y1), *corners)))
+
+
+def town_hall_card(src):
+    """The picture of the home page in English: the gorilla on the town hall. What the game writes on the screen goes, the
+    objective under the sky and the sight under the window, and the bottom gets dark under the words of the card."""
+    im = Image.open(src).convert("RGB")
+    fill_from_edges(im, (26, 24, 584, 204))
+    im.paste(im.crop((952, 547, 970, 559)), (952, 535))
+    return dark_below(im.crop((150, 0, 1550, 920)), [(0, 0), (.31, 0), (.45, .62), (.7, .86), (.84, 1), (1, 1)])
+
+
+def square_card(src):
+    """The picture of the home page in French: the gorilla in the square, without a word in English. The sight of the game
+    is on his eye, the other eye lends its white."""
+    im = Image.open(src).convert("RGB")
+    white = Image.new("L", (15, 13), 0)
+    ImageDraw.Draw(white).ellipse((-4, -13, 20, 11), fill=255)
+    skin = im.crop((953, 549, 968, 550)).resize((15, 13))
+    im.paste(Image.composite(im.crop((916, 525, 931, 538)), skin, white), (953, 534))
+    return dark_below(im.crop((430, 385, 1500, 1080)), [(0, 0), (.3, 0), (.44, .6), (.64, .88), (.76, 1), (1, 1)])
+
+
+def dark_below(im, stops):
+    """The bottom of a picture gets dark, under the words of its card. Each stop is a height and how dark it is there."""
+    shade = Image.new("L", (1, im.height))
+    for y in range(im.height):
+        t = y / (im.height - 1)
+        k = next(i for i in range(1, len(stops)) if t <= stops[i][0])
+        (t0, a), (t1, b) = stops[k - 1], stops[k]
+        shade.putpixel((0, y), round(255 * (a + (b - a) * (t - t0) / (t1 - t0))))
+    im.paste((18, 26, 50), mask=shade.resize(im.size))
+    return im
 
 
 def floriver_shots(shots, out):
@@ -116,6 +190,7 @@ def main():
         src = os.path.join(FOURRIERE, rel)
         save_jpg(src, os.path.join(OUT, "fourriere", name + ".jpg"), 1600)
         save_jpg(src, os.path.join(OUT, "fourriere", "thumbs", name + ".jpg"), 640)
+    fourriere_steam()
     floriver()
     if CUTOUTS:
         for f in os.listdir(CUTOUTS):
