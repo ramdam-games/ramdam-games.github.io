@@ -161,6 +161,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .pane.t-fourriere .pane-shade { background: linear-gradient(180deg, rgba(20, 30, 60, .05) 20%, rgba(20, 30, 60, .55) 58%, rgba(18, 26, 50, .94) 100%); }
 .pane.t-floriver .pane-shade { background: linear-gradient(180deg, rgba(253, 239, 224, 0) 44%, rgba(253, 239, 224, .9) 68%, #fdf1e3 100%); }
 .pane.t-floriver { background-position: center top; }
+.pane.t-floriver .pane-body { padding-top: 72px; background: linear-gradient(180deg, rgba(253, 239, 224, 0), rgba(253, 239, 224, .92) 64px); } /* a mist over the foot of the island, which stands behind the words on a laptop and a tablet */
 .pane.t-floriver .title-img img { width: min(310px, 100%); }
 .pane-link { position: absolute; inset: 0; z-index: 1; }
 .pane-body {
@@ -347,8 +348,7 @@ body.t-floriver .news-card:hover { transform: none; border-color: var(--accent);
 /* ---------- responsive ---------- */
 @media (max-width: 900px) {
   .picker { flex-direction: column; height: auto; min-height: 0; }
-  .pane { min-height: 540px; flex: none; }
-  .pane.t-fourriere { min-height: 640px; }
+  .pane { min-height: 640px; flex: none; }
   .pane.t-fourriere .title-img img { width: 280px; }
   .picker:hover .pane:hover { flex-grow: 0; }
   .feature { grid-template-columns: 1fr; }
