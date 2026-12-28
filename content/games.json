@@ -257,7 +257,7 @@
       ],
       "source": {
         "repo": "ramdam-games/floriver",
-        "local": "~/Desktop/Bloomstead",
+        "local": "~/Desktop/Floriver",
         "mode": "tags",
         "tag_glob": "v*"
       }

@@ -20,7 +20,7 @@ CARDS = {
     "home": "index.html",
     "who-let-the-zoo-out": "games/who-let-the-zoo-out/index.html",
 }
-COVERS = {"floriver": os.path.expanduser("~/Desktop/Bloomstead/media/store/web_wide.jpg")}   # tools/render_shots.py of the game
+COVERS = {"floriver": os.path.expanduser("~/Desktop/Floriver/media/store/web_wide.jpg")}   # tools/render_shots.py of the game
 
 
 def shoot(url, path):

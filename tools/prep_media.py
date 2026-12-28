@@ -10,7 +10,7 @@ from PIL import Image, ImageFilter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "assets", "img")
 FOURRIERE = r"E:\CoopBase"
-FLORIVER = os.path.join(os.path.expanduser("~"), "Desktop", "Bloomstead")
+FLORIVER = os.path.join(os.path.expanduser("~"), "Desktop", "Floriver")
 CUTOUTS = sys.argv[1] if len(sys.argv) > 1 else None
 
 FOURRIERE_SHOTS = {
