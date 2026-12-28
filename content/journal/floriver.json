@@ -1,5 +1,32 @@
 [
   {
+    "version": "2.4.0",
+    "date": "2026-12-28",
+    "new": [
+      "Other ad networks can bid for each ad once their accounts exist",
+      "480 levels in 32 worlds, and five islands every weekend",
+      "24 more worlds, with the paintings of the first ones",
+      "Animals, bees, frogs, padlocks, sand and sleeping springs on the islands",
+      "A cloud, a mole and a giant flower for the islands that resist",
+      "A present a day, three missions, star chests and a series of wins",
+      "Petals jump out of what blooms, and a drop that is left opens a giant flower",
+      "A lost island says what can still save it",
+      "The packs of the shop hold powers, and a video is paid back whatever happens",
+      "The ranking counts the new levels and the powers",
+      "The web version brings the far islands while one plays",
+      "The map, the title and the words of a longer voyage",
+      "The trailers are filmed in the game"
+    ],
+    "improved": [],
+    "fixed": [
+      "A new answer about ads throws away those chosen under the old one",
+      "A hint always shows a way, from the start when it sees none",
+      "Rain is still water, no cloud takes a way away any more"
+    ],
+    "tech": 4,
+    "lang": "en"
+  },
+  {
     "version": "2.3.1",
     "date": "2026-12-23",
     "new": [],

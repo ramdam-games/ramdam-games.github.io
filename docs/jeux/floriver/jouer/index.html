@@ -2,7 +2,7 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 		<meta name="theme-color" content="#a8c0ec">
 		<meta name="description" content="Draw water across dry islands and bring them back into bloom in this calm puzzle game.">
 		<title>Floriver</title>
@@ -18,22 +18,34 @@ if (Sounds) {
 	};
 }
 
-// starts the game again from its save, as soon as somebody looks at it; false when that has just been done for nothing
-const AGAIN = 20000;
-function startAgain() {
-	let last = 0;
+// leaves a word for the next time this page is loaded, and gives the one that was there; null in a browser that keeps nothing
+function note(what, word) {
 	try {
-		last = Number(sessionStorage.getItem('again'));
-		sessionStorage.setItem('again', Date.now());
-	} catch { /* a browser that keeps nothing */ }
-	if (Date.now() - last < AGAIN) return false;
+		const last = sessionStorage.getItem(what) ?? '';
+		sessionStorage.setItem(what, word);
+		return last;
+	} catch {
+		return null;
+	}
+}
+
+// starts the game again from its save, as soon as somebody looks at it
+function reload() {
 	if (document.hidden) document.addEventListener('visibilitychange', () => location.reload(), { once: true });
 	else location.reload();
+}
+
+// the same, unless that has just been done for nothing, or nobody can tell
+const AGAIN = 20000;
+function startAgain() {
+	const last = note('again', Date.now());
+	if (last === null || Date.now() - last < AGAIN) return false;
+	reload();
 	return true;
 }
 
 // two pages of the game share one save: the one that comes back into view after the other has written reads it again
-if (window.BroadcastChannel) {
+try {
 	const pages = new BroadcastChannel('floriver');
 	let behind = false;
 	pages.onmessage = () => { behind = true; };
@@ -41,15 +53,17 @@ if (window.BroadcastChannel) {
 	const look = () => { if (behind && !document.hidden) location.reload(); };
 	document.addEventListener('visibilitychange', look);
 	window.addEventListener('focus', look);
-}
+} catch { /* a browser that keeps nothing has no save to share */ }
 
-// on the pages of CrazyGames their SDK starts before the game, which finds there the save of the player
-const PATIENCE = 8000;
+// on the pages of CrazyGames their SDK starts before the game, which finds there the save of the player.
+// When it is too slow the game starts without it, then once more with it: that time it is waited for
+const PATIENCE = 8000, SLOW = 60000;
 window.portal = { state: '', keeps: false, accounts: false, signedIn: false, name: '', missed: false };
 portal.opens = new Promise((go) => {
 	if (!location.hostname.includes('crazygames')) return go();
 	portal.state = 'loading';
-	setTimeout(go, PATIENCE);
+	const slow = Boolean(note('slow', ''));
+	setTimeout(go, slow ? SLOW : PATIENCE);
 	const script = document.createElement('script');
 	script.src = 'https://sdk.crazygames.com/crazygames-sdk-v3.js';
 	script.onerror = () => { portal.state = 'error'; go(); };
@@ -63,7 +77,7 @@ portal.opens = new Promise((go) => {
 			const user = portal.accounts ? await sdk.user.getUser() : null;
 			portal.signedIn = Boolean(user);
 			portal.name = user?.username ?? '';
-			if (portal.missed && portal.keeps) startAgain();          // the game did not wait, and has no save
+			if (portal.missed && portal.keeps && !slow && note('slow', 'yes') !== null) reload();
 		} catch (e) {
 			if (portal.state !== 'ready') portal.state = 'error';
 		}
@@ -206,6 +220,7 @@ html, body {
 	text-wrap: balance;
 }
 		</style>
+		<noscript><style>#bar { display: none } #status-notice { display: block }</style></noscript>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
@@ -217,11 +232,12 @@ html, body {
 			<div id="bar"><div id="trough"><div id="fill"></div></div></div>
 			<div id="status-notice"><noscript>Please turn JavaScript on to play.</noscript></div>
 		</div>
-		<script src="index.js"></script>
+		<script src="index.js" onerror="window.noEngine = true"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":9084120,"index.wasm":37700666},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":8016788,"index.wasm":37700666},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const PACK = GODOT_CONFIG.mainPack || `${GODOT_CONFIG.executable}.pck`;
+const ISLANDS = PACK.replace(/pck$/, 'islands.pck');      // the paintings of the far ones (islands.gd)
 
 document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--top').trim();
 
@@ -265,11 +281,18 @@ const talk = Math.max(0, TALKS.indexOf((navigator.language || '').slice(0, 2).to
 	document.addEventListener('contextmenu', (e) => e.preventDefault());
 	document.addEventListener('gesturestart', (e) => e.preventDefault());
 
+	function say(words) {                      // '' brings the bar back
+		bar.style.display = words ? 'none' : '';
+		notice.style.display = words ? 'block' : '';
+		notice.textContent = words;
+	}
+
+	let watch = 0;
 	function sorry(what, why) {
 		console.error(why);
-		bar.style.display = 'none';
-		notice.textContent = SAYS[what][talk];
-		notice.style.display = 'block';
+		clearInterval(watch);
+		watch = 0;
+		say(SAYS[what][talk]);
 	}
 
 	// A phone may take the graphics away from a page left behind another.
@@ -281,16 +304,33 @@ const talk = Math.max(0, TALKS.indexOf((navigator.language || '').slice(0, 2).to
 		sorry('lost', 'graphics lost twice');
 	}, true);
 
+	// it did not come, or this browser is too old to read it
+	if (typeof Engine === 'undefined') return sorry(window.noEngine ? 'net' : 'old', 'no engine');
 	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
 	if (missing.length !== 0) {
 		sorry('old', missing.join('\n'));
 		return;
 	}
+
+	// Godot tells nobody of a download that breaks, nor of an engine that cannot start: they are known
+	// by the silence that follows, sooner when something has failed. What had only stopped goes on.
+	const SOON = 3000, LATE = 20000;
+	let heard = performance.now(), failed = false, whole = false;
+	window.addEventListener('unhandledrejection', () => { failed = true; });
+	watch = setInterval(() => {
+		const patience = failed ? (whole ? LATE : SOON) : (whole ? Infinity : LATE);
+		if (document.hidden || (whole && portal.state === 'loading' && !portal.missed)) heard = performance.now();
+		else if (performance.now() - heard > patience) say(SAYS.net[talk]);
+	}, 1000);
+
 	const engine = new Engine({
 		...GODOT_CONFIG,
 		args: ['--main-pack', PACK, ...GODOT_CONFIG.args],
 		onProgress(current, total) {
 			const k = total > 0 ? current / total : 0;
+			heard = performance.now();
+			whole = k >= 1;
+			if (watch) say('');
 			fill.style.transform = 'translateX(' + (60 * Math.min(1, k) - 93) + '%)';
 			if (k >= 1) {
 				// the engine starts and keeps the page busy: the browser slides the bar on by itself
@@ -299,12 +339,32 @@ const talk = Math.max(0, TALKS.indexOf((navigator.language || '').slice(0, 2).to
 			}
 		},
 	});
-	Promise.all([engine.init(GODOT_CONFIG.executable), engine.preloadFile(PACK, PACK), portal.opens]).then(() => {
+	const ready = engine.init(GODOT_CONFIG.executable);
+
+	// The far islands: a first visit has its first levels to play while they come. The next visits have them
+	// in the browser and may start there, so they wait for them, but not for long.
+	async function islands() {
+		const answer = await fetch(`${ISLANDS}?${GODOT_CONFIG.fileSizes[PACK]}`);
+		const pack = await answer.arrayBuffer();
+		if (new TextDecoder().decode(pack.slice(0, 4)) !== 'GDPC') throw new Error(`${ISLANDS}: ${answer.status}`);
+		await ready;
+		engine.copyToFS('/islands.pck', pack);
+		try { localStorage.setItem('floriver islands', 'yes'); } catch { /* the next visit is a first one again */ }
+	}
+	function islandsLater(tries) {
+		islands().catch((why) => { console.warn(why); if (tries) setTimeout(islandsLater, 20000, tries - 1); });
+	}
+	const been = (() => { try { return localStorage.getItem('floriver islands'); } catch { return null; } })();
+	const far = been ? Promise.race([islands().catch(() => { islandsLater(5); }), new Promise((go) => { setTimeout(go, PATIENCE); })]) : null;
+
+	Promise.all([ready, engine.preloadFile(PACK, PACK), portal.opens, far]).then(() => {
 		portal.missed = portal.state === 'loading';
 		return engine.start();
 	}).then(() => {
+		clearInterval(watch);
 		status.classList.add('gone');
 		setTimeout(() => status.remove(), 500);
+		if (!been) setTimeout(islandsLater, 2000, 5);
 	}, (err) => sorry('net', err));
 }());
 		</script>
