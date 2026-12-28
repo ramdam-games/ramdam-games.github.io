@@ -5,7 +5,8 @@ feat -> Nouveautés, fix -> Corrections, perf/style/ui/ux -> Améliorations,
 everything else is counted as technical work, and so are the lines that speak
 of the workshop (secrets, files, names in the code). A version marked "edited"
 was rewritten by hand and is never touched again; history older than the
-newest edited version is left as it is.
+newest edited version is left as it is. A game that is played on the site has
+its number in content/playable: a tag above it is not out yet, and waits.
 
 Usage: python tools/sync_journal.py [--checkout slug=path ...]
 """
@@ -92,21 +93,38 @@ def by_days(path):
     return versions
 
 
+def number(version):
+    return [int(n) for n in re.findall(r"\d+", version)]
+
+
+def order(v):
+    return v["date"], number(v["version"])      # two may come the same day, and 2.3.10 after 2.3.9
+
+
+def out(slug, versions):
+    playable = os.path.join(ROOT, "content", "playable", slug + ".txt")
+    if not os.path.exists(playable):
+        return versions
+    with open(playable, encoding="utf-8") as f:
+        last = number(f.read())
+    return [v for v in versions if number(v["version"]) <= last]
+
+
 def merge(existing, fresh):
     edited = [v for v in existing if v.get("edited")]
-    newest = max(((v["date"], v["version"]) for v in edited), default=("", ""))      # two may come the same day
+    newest = max(map(order, edited), default=("", []))
     keep = {v["version"]: v for v in existing}
     for v in fresh:
         old = keep.get(v["version"])
         if old and old.get("edited"):
             continue
-        if not old and (v["date"], v["version"]) <= newest:
+        if not old and order(v) <= newest:
             continue
         if not (v["new"] or v["improved"] or v["fixed"]):
             continue
         v["lang"] = "en"
         keep[v["version"]] = v
-    return sorted(keep.values(), key=lambda v: (v["date"], v["version"]), reverse=True)
+    return sorted(keep.values(), key=order, reverse=True)
 
 
 def main():
@@ -122,7 +140,7 @@ def main():
         if not os.path.exists(path):
             print(f"{g['slug']}: no checkout at {path}, skipped")
             continue
-        fresh = by_tags(path, src.get("tag_glob", "v*")) if src["mode"] == "tags" else by_days(path)
+        fresh = out(g["slug"], by_tags(path, src.get("tag_glob", "v*"))) if src["mode"] == "tags" else by_days(path)
         jpath = os.path.join(ROOT, "content", "journal", g["slug"] + ".json")
         with open(jpath, encoding="utf-8") as f:
             existing = json.load(f)
