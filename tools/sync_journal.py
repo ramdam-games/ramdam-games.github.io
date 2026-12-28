@@ -4,6 +4,7 @@ Versions come from tags (mode "tags") or from commit days (mode "days").
 feat -> New, fix -> Fixed, perf/style/ui/ux -> Improved, everything else is
 counted as technical work, and so are the lines that speak of the workshop
 (secrets, files, names in the code) or come from it (tests, films, tools).
+Lines about the story are left out, so that the journal never tells the end.
 A version marked "edited" was rewritten by hand and is never touched again;
 history older than the newest edited version is left as it is. A game that is
 played on the site has its number in content/playable: a tag above it is not
@@ -24,6 +25,7 @@ MONTHS = ["January", "February", "March", "April", "May", "June", "July", "Augus
           "September", "October", "November", "December"]
 SUBJECT = re.compile(r"^(?P<type>[a-z]+)(\((?P<scope>[^)]*)\))?!?:\s*(?P<text>.+)$", re.I)
 INSIDE = {"bot", "ci", "director", "film", "release", "store", "test", "tests", "tools", "trailer"}
+STORY = {"end", "story"}
 WORKSHOP = re.compile(
     r"(?i)(password|passwd|token|secret|credential|keystore|certificat|autoplay|\b(bot|workflow|github|gradle|sdk|ci)\b"
     r"|\b[a-z]:[\\/]|\b[\w-]+\.(gd|cs|py|json|md|yml|cfg|txt|html|png|pem|exe|zip|wasm|aab|apk)\b)")
@@ -58,6 +60,8 @@ def classify(items):
         m = SUBJECT.match(subject)
         kind = BUCKET.get(m.group("type").lower()) if m else None
         scope = (m["scope"] or "").lower() if m else ""
+        if scope in STORY:
+            continue
         if not kind or scope in INSIDE or subject.lower().startswith("revert"):
             entry["tech"] += 1
             continue
