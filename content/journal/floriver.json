@@ -1,5 +1,16 @@
 [
   {
+    "version": "2.4.1",
+    "date": "2026-12-28",
+    "new": [],
+    "improved": [],
+    "fixed": [
+      "The water is ready before the first drop.",
+      "A stroke goes on to its end when the device stops for a moment."
+    ],
+    "tech": 1
+  },
+  {
     "version": "2.4.0",
     "date": "2026-12-28",
     "new": [
