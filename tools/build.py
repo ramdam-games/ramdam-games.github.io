@@ -112,15 +112,17 @@ THEME_COLORS = {"studio": "#ff5a36", "fourriere": "#e0603a", "floriver": "#7abbe
 
 def nav(up, lang="fr", also=None):
     t = words(lang)
-    other = "".join(f'\n      <a href="{up}{address}" lang="{code}" hreflang="{code}">{LANGUAGES[code]}</a>'
-                    for code, address in (also or {}).items() if code != lang)
+    if lang == "fr":
+        menu = [(f"{up}index.html#jeux", "Jeux"), (f"{up}journal.html", "Journal"), (f"{up}index.html#studio", "Studio")]
+    else:                                              # those pages are only in French, so the menu stays on this one
+        menu = [(f"#{t('bande-annonce')}", t("Bande-annonce")), ("#images", t("Images"))]
+    links = "".join(f'\n      <a href="{address}">{name}</a>' for address, name in menu)
+    links += "".join(f'\n      <a href="{up}{address}" lang="{code}" hreflang="{code}">{LANGUAGES[code]}</a>'
+                     for code, address in (also or {}).items() if code != lang)
     return f"""<header class="nav">
   <div class="nav-in">
     <a class="brand" href="{up}index.html">{mark_svg()}<span>Ramdam Games</span></a>
-    <nav aria-label="{t("Navigation principale")}">
-      <a href="{up}index.html#jeux">{t("Jeux")}</a>
-      <a href="{up}journal.html">Journal</a>
-      <a href="{up}index.html#studio">Studio</a>{other}
+    <nav aria-label="{t("Navigation principale")}">{links}
     </nav>
   </div>
 </header>"""
@@ -132,7 +134,8 @@ SOCIALS = (("youtube", "YouTube"), ("tiktok", "TikTok"), ("instagram", "Instagra
 def footer(up, lang="fr"):
     t = words(lang)
     s = DATA["studio"] if lang == "fr" else DATA["studio"] | DATA["en"]["studio"]
-    games = "".join(f'<a href="{up}{addresses(g).get(lang, addresses(g)["fr"])}index.html">{e(g["title"])}</a>' for g in DATA["games"])
+    games = "".join(f'<a href="{up}{addresses(g)[lang]}index.html">{e(g["title"])}</a>' if lang in addresses(g)
+                    else f'<a href="{up}{addresses(g)["fr"]}index.html">{e(g["title"])} ({t("en français")})</a>' for g in DATA["games"])
     socials = "".join(f'<a href="{e(s[k])}">{n}</a>' for k, n in SOCIALS)
     return f"""<footer class="foot">
   <div class="foot-in">
