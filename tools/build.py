@@ -219,6 +219,11 @@ def all_entries():
     return out
 
 
+def written(c):
+    """A version still in the English of the commits stays in the journal, off the home page and the page of its game."""
+    return c.get("lang") != "en"
+
+
 def build_home(lang="fr"):
     t = words(lang)
     up = "../" * HOMES[lang].count("/")
@@ -244,7 +249,7 @@ def build_home(lang="fr"):
 
 <section class="wrap block">
   <div class="block-head"><h2>Dernières nouvelles</h2><a class="more" href="journal.html">Tout le journal</a></div>
-  <div class="news">{''.join(news_card(g, c, up) for _, g, c in all_entries()[:4])}</div>
+  <div class="news">{''.join(news_card(g, c, up) for _, g, c in [v for v in all_entries() if written(v[2])][:4])}</div>
 </section>"""
     s = studio(lang)
     about = "".join(f"<p>{e(p)}</p>" for p in s["about"])
@@ -451,7 +456,7 @@ def build_game(g, lang="fr"):
     gallery = "".join(f"""<a class="shot{' big' if i in big_at else ''}" href="{img}{folder}/{k}.jpg" data-caption="{e(c)}"><img src="{img}{folder}/thumbs/{k}.jpg" alt="{e(c)}" loading="lazy" width="640" height="360"></a>""" for i, (k, c) in enumerate(g["gallery"]))
     where = "".join(door(*d, play=t("Jouer")) for d in g["where"])
     links = "".join(f'<a href="{e(u)}">{e(n)}</a>' for n, u in g.get("links", []))
-    recent = "".join(entry_html(g, c, up, most=10) for c in [c for c in g["changelog"] if not c.get("name")][:2])
+    recent = "".join(entry_html(g, c, up, most=10) for c in [c for c in g["changelog"] if written(c) and not c.get("name")][:2])
     if g.get("play"):
         first_btn = f'<a class="btn" href="{e(g["play"])}">{t("Jouer dans le navigateur")}</a>'
     elif g.get("trailer"):
