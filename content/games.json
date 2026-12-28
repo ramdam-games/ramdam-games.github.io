@@ -35,10 +35,10 @@
       ],
       "players": "1 à 4 joueurs, en ligne",
       "engine": "Unity",
-      "card_image": "fourriere/bernard-mairie.jpg",
-      "hero_image": "fourriere/bernard-mairie.jpg",
+      "card_image": "fourriere/accueil.jpg",
+      "hero_image": "fourriere/en/gorille.jpg",
       "hero_card": {
-        "alt": "Bernard le gorille devant la mairie de Poulaillac, un jour de fête.",
+        "alt": "Bernard le gorille envoie valser trois agents sur la place du village.",
         "pops": [
           "lama",
           "poule",
@@ -46,33 +46,33 @@
         ]
       },
       "pitch": [
-        "Poulaillac, petite commune avec un vieux zoo municipal. Le soir de la fête du village, quelqu'un laisse la grille ouverte. Au matin, il y a un lama dans le lotissement, une autruche au marché et un gorille sur le toit de la mairie.",
+        "Poulaillac, petite commune avec un vieux zoo municipal. Le soir de la fête du village, quelqu'un laisse la grille ouverte. Au matin, il y a un lama dans le lotissement, trois manchots au marché et un gorille sur le toit de la mairie.",
         "Le tribunal a tranché. Travaux d'intérêt général à la fourrière, jusqu'à la dernière bête. On commence à pied avec une épuisette, on finit avec un fusil à fléchettes, un lasso et une camionnette qui tient avec du scotch."
       ],
       "features": [
         {
           "title": "Six quartiers, six chapitres",
-          "text": "Le lotissement des Lilas, le centre-ville un jour de marché, la zone commerciale, la base de loisirs, la campagne de nuit, puis le zoo. Chaque lieu a ses bêtes, son quota et sa boutique.",
-          "image": "fourriere/fete.jpg"
+          "text": "Le lotissement des Lilas, le centre-ville un jour de marché, la zone commerciale, la base de loisirs, la campagne, puis le zoo. Chaque lieu a ses bêtes, son quota et sa boutique.",
+          "image": "fourriere/en/vol.jpg"
         },
         {
           "title": "Des outils qui s'achètent",
-          "text": "Épuisette, lasso, fusil à fléchettes endormantes, mégaphone, poêle à frire, bouées, buisson portatif. Dédé, le garagiste, les vend. Les primes du maire les paient.",
-          "image": "fourriere/poele.jpg"
+          "text": "Épuisette, lasso, fusil à fléchettes endormantes, mégaphone, poêle à frire, bouées, buisson portatif. Dédé, le garagiste, et les boutiques du village les vendent. Les primes du maire les paient.",
+          "image": "fourriere/en/vache.jpg"
         },
         {
           "title": "Des boss qui ont du caractère",
           "text": "Le bélier du rond-point, Bernard le gorille sur le toit de la mairie, Monique l'hippopotame qui a pris la piscine municipale. Ils repèrent le joueur le plus proche et foncent.",
-          "image": "fourriere/boss-charge.jpg"
+          "image": "fourriere/en/piscine.jpg"
         },
         {
           "title": "Un village qui parle",
-          "text": "Josiane à l'accueil de la mairie, Mme Pichon et son géranium, le garde champêtre et ses constats de dégâts. Les habitants commentent tout, surtout ce qu'il ne fallait pas faire.",
-          "image": "fourriere/mme-pichon.jpg"
+          "text": "Josiane à son comptoir, Mme Pichon et son géranium, le garde champêtre et ses constats de dégâts. Les habitants commentent tout, surtout ce qu'il ne fallait pas faire.",
+          "image": "fourriere/en/pichon.jpg"
         }
       ],
       "cast_title": "Les fuyards",
-      "cast_lead": "Une trentaine d'espèces se promènent dans Poulaillac. Certaines se laissent attraper. D'autres crachent.",
+      "cast_lead": "Vingt-six espèces se promènent dans Poulaillac. Certaines se laissent attraper. D'autres crachent.",
       "cast": [
         [
           "bernard",
@@ -107,7 +107,7 @@
         [
           "lion",
           "Lion",
-          "La nuit, à l'église"
+          "À la chapelle"
         ],
         [
           "elephant",
@@ -127,7 +127,7 @@
         [
           "singe",
           "Singe",
-          "Ouvre les cages"
+          "Fait les poches"
         ],
         [
           "zebre",
@@ -172,7 +172,7 @@
         [
           "chevre",
           "Chèvre",
-          "Mange les haies"
+          "Mange n'importe quoi"
         ],
         [
           "lapin",
@@ -182,7 +182,7 @@
       ],
       "people_title": "Les habitants",
       "crew_title": "Les collègues",
-      "crew_lead": "Quatre agents de plus sont en préparation pour renforcer l'équipe.",
+      "crew_lead": "Quatre agents de plus rejoignent l'équipe.",
       "crew": [
         ["colosse", "Le colosse", "Sa combinaison a rétréci au lavage. Il n'en a pas demandé d'autre."],
         ["maitre-nageur", "Le maître-nageur", "En congé depuis mardi. Il est venu quand même."],
@@ -208,7 +208,7 @@
         [
           "garde",
           "Le garde champêtre",
-          "Ses constats de dégâts se déduisent des primes."
+          "Note tous les dégâts, et la vitesse de la camionnette."
         ],
         [
           "mmepichon",
@@ -235,54 +235,47 @@
           "La camionnette"
         ]
       ],
+      "shots": "fourriere/en",
       "gallery": [
         [
-          "bernard-mairie",
-          "Bernard a pris la mairie le jour de la fête."
+          "marche",
+          "Un rhinocéros au marché."
         ],
         [
-          "fete",
+          "mairie",
+          "Bernard est monté sur la mairie."
+        ],
+        [
+          "piscine",
+          "Monique a pris la piscine municipale."
+        ],
+        [
+          "camion",
+          "Heure de pointe aux Lilas."
+        ],
+        [
+          "vol",
           "Le centre-ville un jour de marché."
         ],
         [
-          "plage",
-          "La cabane du plagiste, à la base de loisirs."
-        ],
-        [
-          "poele",
-          "La poêle à frire. Efficace."
-        ],
-        [
-          "camionnette",
-          "La camionnette de la fourrière municipale."
-        ],
-        [
-          "lama",
-          "Un lama dans le lotissement."
-        ],
-        [
-          "lunette",
-          "Le fusil à fléchettes endormantes."
-        ],
-        [
           "hyper",
-          "La zone commerciale et son futur hyper."
+          "Un éléphant sur le parking de l'hyper."
         ],
         [
-          "maire",
-          "Le maire, très inquiet pour son concours."
+          "gorille",
+          "Bernard n'aime pas les poêles à frire."
         ],
         [
-          "fourriere",
-          "La fourrière municipale, où tout finit."
+          "vache",
+          "La vache n'avait pas envie de marcher."
         ],
         [
-          "bave",
-          "Le lama a craché."
+          "pichon",
+          "Mme Pichon a quelque chose à signaler."
         ],
         [
-          "fin",
-          "Poulaillac est propre."
+          "nuit",
+          "Le zoo, la nuit."
         ]
       ],
       "facts": [

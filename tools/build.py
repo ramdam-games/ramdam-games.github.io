@@ -190,7 +190,8 @@ def version_name(c):
     return f'{c["name"]} {c["version"]}' if c.get("name") else c["version"]
 
 
-def entry_html(g, c, up, show_game=False):
+def entry_html(g, c, up, show_game=False, most=None):
+    """A version, with all its lines or the first ones of each part: the page of a game leaves the others to its journal."""
     head = ""
     if show_game:
         head = f'<a class="entry-game" href="{up}jeux/{g["slug"]}/index.html">{e(g["title"])}</a>'
@@ -201,7 +202,10 @@ def entry_html(g, c, up, show_game=False):
     for key, label in (("new", "Nouveautés"), ("improved", "Améliorations"), ("fixed", "Corrections")):
         if c.get(key):
             cls = ' class="fix"' if key == "fixed" else ""
-            parts.append(f'<h4>{label}</h4><ul{cls}{lang}>' + "".join(f"<li>{e(x)}</li>" for x in c[key]) + "</ul>")
+            parts.append(f'<h4>{label}</h4><ul{cls}{lang}>' + "".join(f"<li>{e(x)}</li>" for x in c[key][:most]) + "</ul>")
+            left = len(c[key]) - (most or len(c[key]))
+            if left > 0:
+                parts.append(f'<p class="tech"><a href="journal.html#{e(sid)}">Et {left} autre{"s" if left > 1 else ""} dans le journal</a></p>')
     if c.get("tech"):
         n = c["tech"]
         parts.append(f'<p class="tech">Et {n} changement{"s" if n > 1 else ""} technique{"s" if n > 1 else ""} qui ne se voi{"en" if n > 1 else ""}t pas en jeu.</p>')
@@ -442,12 +446,15 @@ def build_game(g, lang="fr"):
 </section>"""
 
     n = len(g["gallery"])
+    today = t("Captures du jeu tel qu'il est aujourd'hui.")
+    if lang == "fr" and folder.endswith("/en"):
+        today = "Captures du jeu tel qu'il est aujourd'hui, ici en anglais."
     bigs = next((b for b in range(0, n // 2 + 1) if (n + 3 * b) % 4 == 0), 0)
     big_at = {round(i * n / bigs) for i in range(bigs)} if bigs else set()
     gallery = "".join(f"""<a class="shot{' big' if i in big_at else ''}" href="{img}{folder}/{k}.jpg" data-caption="{e(c)}"><img src="{img}{folder}/thumbs/{k}.jpg" alt="{e(c)}" loading="lazy" width="640" height="360"></a>""" for i, (k, c) in enumerate(g["gallery"]))
     where = "".join(door(*d, play=t("Jouer")) for d in g["where"])
     links = "".join(f'<a href="{e(u)}">{e(n)}</a>' for n, u in g.get("links", []))
-    recent = "".join(entry_html(g, c, up) for c in [c for c in g["changelog"] if not c.get("name")][:2])
+    recent = "".join(entry_html(g, c, up, most=10) for c in [c for c in g["changelog"] if not c.get("name")][:2])
     if g.get("play"):
         first_btn = f'<a class="btn" href="{e(g["play"])}">{t("Jouer dans le navigateur")}</a>'
     elif g.get("trailer"):
@@ -498,7 +505,7 @@ def build_game(g, lang="fr"):
 <section class="wrap block features">{features}</section>
 {extra}
 <section class="wrap block" id="images">
-  <div class="block-head"><h2>{t("Images")}</h2><p>{t("Captures du jeu tel qu'il est aujourd'hui.")}</p></div>
+  <div class="block-head"><h2>{t("Images")}</h2><p>{today}</p></div>
   <div class="gallery">{gallery}</div>
 </section>
 
@@ -559,7 +566,13 @@ def build_journal():
 
 
 def build_404():
-    body = """<main class="wrap block lost"><h1>Page introuvable</h1><p>Elle a dû s'échapper avec le reste du zoo.</p><p><a class="btn" href="/index.html">Retour à l'accueil</a></p></main>"""
+    """There is only one for the whole site, so it speaks both languages."""
+    body = """<main class="wrap block lost">
+  <h1>Page introuvable</h1>
+  <p>Elle a dû s'échapper avec le reste du zoo.</p>
+  <p><a class="btn" href="/index.html">Retour à l'accueil</a></p>
+  <p lang="en">Page not found. It must have escaped with the rest of the zoo. <a href="/en/">Go to the home page</a></p>
+</main>"""
     write("404.html", page(title="Page introuvable | Ramdam Games", description="Page introuvable.", body=body,
                            theme="studio", depth=0, path="404.html", root=True))
 
