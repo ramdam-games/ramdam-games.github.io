@@ -1,340 +1,342 @@
 [
   {
-    "version": "Build du 24 décembre",
+    "version": "Build of 24 December",
     "date": "2026-12-24",
     "new": [
-      "Chaque habitant a sa propre bouche, qui bouge avec ce qu'il dit.",
-      "Pour relever un collègue à terre, il faut garder la touche appuyée. Une barre se remplit sur les deux écrans.",
-      "Toutes les enseignes du village ont des lettres en relief, dans les douze langues du jeu.",
-      "Le pavillon du directeur du zoo est refait, avec un toit de tuiles et une vraie façade."
+      "Everyone in the village has a mouth of their own, and it moves with what they say.",
+      "To get a colleague back on their feet, hold the key down. A bar fills up on both screens.",
+      "Every sign in the village has raised letters, in all twelve languages of the game.",
+      "The zoo director's lodge has been rebuilt, with a tiled roof and a proper front."
     ],
     "improved": [
-      "Quand une grosse bête s'endort, son prix s'affiche au-dessus d'elle.",
-      "Un habitant relâché du lasso rentre chez lui par le chemin où on l'a emmené.",
-      "Sur les étals, chaque objet est en un seul exemplaire, avec son étiquette.",
-      "Le bélier prévient un peu plus longtemps avant de riposter."
+      "When a big animal falls asleep, its price shows above it.",
+      "A villager released from the lasso walks home the same way they came.",
+      "Stalls show one of each item, with its own tag.",
+      "The ram gives a little more warning before it hits back."
     ],
     "fixed": [
-      "À dos de bête, en pédalo ou en auto tamponneuse, le corps du joueur suit les secousses.",
-      "Une bête qui se réveille au fond d'un caddie arrive à en sortir.",
-      "Dans l'eau, les bêtes gardent le museau à la surface et les collègues battent des jambes au lieu de rester debout.",
-      "La vue d'un joueur à terre n'est plus cachée par une bête, une haie ou un mur.",
-      "Les outils perdus par un joueur à terre tombent à plat sur le sol.",
-      "Un habitant assommé se tait, et ses ronflements s'affichent au-dessus de sa tête.",
-      "Josiane, au guichet, parle aussi à un joueur qui n'a que de quoi manger dans sa besace.",
-      "Un aliment perdu trop loin revient en vente.",
-      "Les onze traductions sont corrigées, et plus aucun caractère chinois, japonais ou coréen ne manque.",
-      "Les planches du ponton sont plus larges, et le panneau photo a de vrais trous où passer la tête."
+      "On an animal's back, in a pedal boat or in a bumper car, the player's body moves with the bumps.",
+      "An animal that wakes up at the bottom of a trolley can get out of it.",
+      "In the water, animals keep their noses above the surface and colleagues kick their legs instead of standing upright.",
+      "The view of a player who is down is no longer blocked by an animal, a hedge or a wall.",
+      "Tools dropped by a player who goes down land flat on the ground.",
+      "A villager who has been knocked out keeps quiet, and their snoring shows above their head.",
+      "At the counter, Josiane also talks to a player who has nothing but food in their satchel.",
+      "Food lost too far away goes back on sale.",
+      "The eleven translations have been corrected, and no Chinese, Japanese or Korean character is missing any more.",
+      "The planks of the jetty are wider, and the photo board has real holes to put your head through."
     ],
     "edited": true
   },
   {
-    "version": "Build du 23 décembre",
+    "version": "Build of 23 December",
     "date": "2026-12-23",
     "new": [
-      "Les fléchettes rebondissent sur l'avant des boss. Il faut viser les flancs ou le dos.",
-      "Un boss vise l'endroit où court celui qui vient de tirer, et il reprend son souffle deux fois avant de s'endormir.",
-      "À la campagne, un champ de paille avec une vache en paille et un gros tas où rebondir.",
-      "Une prairie en fleurs monte jusqu'à la chapelle, et un lilas pousse au milieu du rond-point des Lilas.",
-      "Discord montre aux amis l'endroit où l'on joue et le nombre de joueurs."
+      "Darts bounce off the front of a boss. Aim for its sides or its back.",
+      "A boss aims ahead of a running shooter, and it gets its breath back twice before it falls asleep.",
+      "Out in the countryside, there is a straw field with a straw cow and a big heap to bounce on.",
+      "A meadow in flower climbs all the way to the chapel, and a lilac grows in the middle of the Les Lilas roundabout.",
+      "Discord shows your friends where you are playing and how many of you there are."
     ],
     "improved": [],
     "fixed": [
-      "En ligne, la partie ne reste plus bloquée quand l'hôte se fige ou qu'un joueur s'en va.",
-      "Un joueur qui rejoint une partie en pleine nuit la trouve aussi sombre que les autres.",
-      "Ce qu'on porte suit dans les toboggans et dans les airs.",
-      "Le taureau mécanique envoie son cavalier jusqu'au matelas.",
-      "Les bêtes dorment sur le flanc, nagent le dos à la surface et entrent dans le canon la tête la première.",
-      "Une bête tenue au lasso peut être rendue directement au guichet.",
-      "La carte, le radar et le repère montrent le même endroit.",
-      "Quand il ne manque plus qu'une bête au registre, le jeu prévient qu'elle ne sort que la nuit.",
-      "Ce qui échappe des mains d'un joueur à terre ne blesse plus personne.",
-      "Les réglages gardent la valeur choisie, et les menus tiennent dans une fenêtre étroite.",
-      "Le gorille rugit, et les sons ne se coupent plus entre eux.",
-      "Le film de fin est bien éclairé et compte la dernière vente.",
-      "Des dizaines d'objets du décor ne se traversent plus, et une centaine de modèles n'ont plus de trous."
+      "Online, the game no longer gets stuck when the host freezes or a player leaves.",
+      "A player who joins in the middle of the night finds it as dark as everyone else does.",
+      "What you carry follows you down slides and through the air.",
+      "The mechanical bull throws its rider all the way to the mattress.",
+      "Animals sleep on their sides, swim with their backs at the surface and go into the cannon head first.",
+      "An animal on the lasso can be handed in directly at the counter.",
+      "The map, the radar and the marker all point to the same place.",
+      "When the last animal missing from the register is the one that only comes out at night, the game tells you so.",
+      "What slips from the hands of a player who goes down no longer hurts anyone.",
+      "Settings keep the value you picked, and the menus fit in a narrow window.",
+      "The gorilla roars, and sounds no longer cut each other off.",
+      "The ending film is properly lit and counts the last sale.",
+      "Dozens of objects can no longer be walked through, and about a hundred models have had their holes closed."
     ],
     "edited": true
   },
   {
-    "version": "Build du 22 décembre",
+    "version": "Build of 22 December",
     "date": "2026-12-22",
     "new": [
-      "Une fête foraine, avec un canon, une bascule, un taureau mécanique, des autos tamponneuses, des trampolines, des tartes à la crème et des chapeaux.",
-      "La brique de lait géante du toit de l'hypermarché fuit, et le lait fait un très bon toboggan.",
-      "Un grand toboggan et des pédalos à la base de loisirs.",
-      "Des caddies pour transporter les bêtes endormies. Un collègue peut aussi s'y asseoir, jusqu'au premier mur.",
-      "Une grosse bête endormie se porte au-dessus de la tête, et un joueur peut grimper sur les épaules d'un autre.",
-      "Une grosse bête dort plus d'une minute, et ne se réveille ni dans les mains ni dans la cage.",
-      "On invite ses amis et on les rejoint par Steam, depuis le titre ou la pause, sans adresse à taper.",
-      "De vrais objets géants remplacent les panneaux plats, dont des légumes et une tirelire au péage.",
-      "Des champs, des haies, des bois et des collines tout autour du village.",
-      "Les personnages referment les doigts sur ce qu'ils tiennent.",
-      "La pause propose « Je suis coincé », à pied comme au volant."
+      "A funfair, with a cannon, a seesaw, a mechanical bull, bumper cars, trampolines, cream pies and hats.",
+      "The giant milk carton on the roof of the hypermarket is leaking, and the milk makes a very good slide.",
+      "A big slide and pedal boats at the leisure lake.",
+      "Trolleys to move sleeping animals around. A colleague can sit in one too, as far as the first wall.",
+      "A big sleeping animal is carried overhead, and a player can climb onto another player's shoulders.",
+      "A big animal sleeps for more than a minute, and does not wake up in your hands or in the cage.",
+      "You can invite friends and join them through Steam, from the title screen or the pause menu, with no address to type.",
+      "Flat boards have given way to giant objects, from vegetables to a piggy bank at the toll.",
+      "Fields, hedges, woods and hills all around the village.",
+      "Characters close their fingers around what they hold.",
+      "The pause menu can get you unstuck, on foot or at the wheel."
     ],
     "improved": [
-      "Les bulles disent qui parle, le repère est un anneau doré et la carte est tirée du village lui-même.",
-      "La sauvegarde a son propre fichier, et la précédente est gardée à côté."
+      "Speech bubbles say who is talking, the marker is a golden ring and the map is drawn from the village itself.",
+      "The save has a file of its own, and the one before is kept next to it."
     ],
     "fixed": [
-      "Le jeu est en plein écran dès la première image.",
-      "Une bête portée contourne les angles au lieu d'être arrachée des mains.",
-      "La camionnette se décharge toute seule à la fourrière, et on peut finir un chapitre sans elle.",
-      "Un appât ou un objet à rapporter, laissé hors d'atteinte, revient.",
-      "Les poings de Bernard, le gorille, s'arrêtent aux murs.",
-      "Un joueur dont l'hôte est parti peut ouvrir une partie sans relancer le jeu.",
-      "On flotte dans la fontaine, avec de vraies éclaboussures.",
-      "Le petit train s'arrête devant un mur.",
-      "Une poule sur la bascule ne soulève presque plus personne.",
-      "Le gardien du zoo est redescendu du toit de la billetterie."
+      "The game is in full screen from the very first frame.",
+      "An animal you carry goes around corners instead of being torn from your hands.",
+      "The truck unloads by itself at the pound, and a chapter can be finished without it.",
+      "Bait and quest items come back when they are left out of reach.",
+      "The fists of Bernard the gorilla stop at walls.",
+      "When the host has left, you can open a game of your own without restarting.",
+      "You float in the fountain, with real splashes.",
+      "The little train stops at a wall.",
+      "A hen on the seesaw hardly lifts anybody any more.",
+      "The zoo keeper has come down from the roof of the ticket office."
     ],
     "edited": true
   },
   {
-    "version": "Build du 21 décembre",
+    "version": "Build of 21 December",
     "date": "2026-12-21",
     "new": [
-      "Dans l'eau, on voit le fond, les autres joueurs et le ciel à travers les vagues."
+      "In the water you can see the bottom, the other players and the sky through the waves."
     ],
     "improved": [],
     "fixed": [
-      "La pelouse ne dépasse plus au bord de la piscine.",
-      "Le fond du lac et celui de la piscine sont refaits."
+      "The lawn no longer sticks out at the edge of the pool.",
+      "The lake bed and the pool floor have been redone."
     ],
     "edited": true
   },
   {
-    "version": "Build du 20 décembre",
+    "version": "Build of 20 December",
     "date": "2026-12-20",
     "new": [],
     "improved": [
-      "L'ombre qui annonce un coup n'a plus qu'une teinte, et deux ombres qui se croisent n'en font qu'une.",
-      "Les bêtes appelées en renfort préviennent d'un cri, sans marque au sol."
+      "The shadow that warns of a blow is now a single shade, and two shadows that cross become one.",
+      "Animals called in as backup warn you with a cry, with no mark on the ground."
     ],
     "fixed": [
-      "Tous les coups des boss peuvent être esquivés, et une onde de choc s'annonce une seconde à l'avance.",
-      "Entre deux coups, un boss ne renverse plus les joueurs qu'il croise.",
-      "Un coup de tête ne touche que celui qui est resté sur son passage.",
-      "Un boss qui rebondit sur un mur se remet en garde avant de repartir."
+      "Every boss attack can be dodged, and a shock wave gives a full second of warning.",
+      "Between two attacks, a boss no longer knocks over the players it passes.",
+      "A headbutt only hits whoever stayed in its way.",
+      "A boss that bounces off a wall gets back on guard before it sets off again."
     ],
     "edited": true
   },
   {
-    "version": "Build du 19 décembre",
+    "version": "Build of 19 December",
     "date": "2026-12-19",
     "new": [
-      "Des boss bien plus durs. Ils ne s'arrêtent jamais, et leur onde de choc atteint tous les abris.",
-      "Une ombre au sol annonce chaque coup.",
-      "La première fois que sa jauge est pleine, un boss reprend son souffle et le combat repart.",
-      "Chaque fléchette qui compte est suivie d'une riposte sous les pieds du tireur, et un coup qui touche rend des forces au boss.",
-      "Le fusil met deux secondes à se recharger."
+      "Much tougher bosses. They never stop moving, and their shock wave reaches every hiding place.",
+      "A shadow on the ground warns of every blow.",
+      "The first time its gauge is full, a boss gets its breath back and the fight starts again.",
+      "Every dart that counts is answered under the shooter's feet, and a blow that lands gives the boss some strength back.",
+      "The rifle takes two seconds to reload."
     ],
     "improved": [],
     "fixed": [],
     "edited": true
   },
   {
-    "version": "Build du 7 décembre",
+    "version": "Build of 7 December",
     "date": "2026-12-07",
     "new": [
-      "Entre deux coups, les boss galopent dans tout le quartier et appellent les bêtes des environs en renfort.",
-      "Bernard, le gorille, ne tient plus en place. Il saute par-dessus les maisons, bondit sur qui se cache et lance un joueur sur un collègue.",
-      "Plus l'équipe est grande, moins une fléchette compte.",
-      "Une fléchette tirée de trop loin rebondit, et le boss se retourne contre le tireur.",
-      "Face à un boss, un joueur à terre attend qu'un collègue le relève.",
-      "La jauge et la musique d'un combat portent jusqu'à 90 mètres.",
-      "De vrais enregistrements pour les chutes, les coups et les atterrissages."
+      "Between two attacks, bosses gallop through the whole neighbourhood and call nearby animals for backup.",
+      "Bernard the gorilla can't sit still any more. He jumps over houses, leaps at anyone who hides and throws one player at another.",
+      "The bigger the team, the less each dart counts.",
+      "A dart fired from too far away bounces off, and the boss turns on the shooter.",
+      "In a boss fight, a player who is down waits for a colleague to help them up.",
+      "The gauge and the music of a fight carry up to 90 metres.",
+      "Real recordings for falls, blows and landings."
     ],
     "improved": [],
     "fixed": [
-      "Un boss rebondit sur les murs au lieu d'y rester sonné.",
-      "Bernard n'atterrit plus dans le décor et se dégage quand il est coincé.",
-      "La camionnette glisse le long des haies, même dans les virages.",
-      "Un saut dans peu d'eau ne fait plus le bruit d'un plongeon, et on n'entend plus de pas quand un joueur nage.",
-      "Le totem, les épouvantails et les éoliennes arrêtent les fléchettes sur toute leur hauteur.",
-      "La bulle d'un habitant ne cache plus le reste de l'écran.",
-      "On ne s'enfonce plus dans l'herbe du rond-point."
+      "A boss bounces off walls instead of standing there stunned.",
+      "Bernard no longer lands inside the scenery, and he works himself free when he is stuck.",
+      "The truck slides along hedges, even in bends.",
+      "Jumping into shallow water no longer sounds like a dive, and a player who swims no longer makes footstep sounds.",
+      "The totem, the scarecrows and the wind turbines stop darts all the way up.",
+      "A villager's speech bubble no longer hides the rest of the screen.",
+      "You no longer sink into the grass of the roundabout."
     ],
     "edited": true
   },
   {
-    "version": "Build du 6 décembre",
+    "version": "Build of 6 December",
     "date": "2026-12-06",
     "new": [
-      "Le matin arrive là où l'on se trouve. Personne n'est renvoyé à la fourrière, et la camionnette reste où elle est garée.",
-      "La partie commence devant la fourrière, à côté de la camionnette.",
-      "Dédé, à l'atelier, fait crédit pour le fusil. Le reste va sur son ardoise et se paie sur les prises suivantes.",
-      "De nouveaux réglages, avec un volume par famille de sons, la souris inversée, le champ de vision, la luminosité et le son en arrière-plan.",
-      "On entend les brasses, les éclaboussures, les pas mouillés, et l'eau calme près du lac et de la piscine.",
-      "Le nain, le barbecue, le ballon, le pétard, la bouée et la bombe soporifique ont leur image dans la besace."
+      "Morning comes wherever you are. Nobody is sent back to the pound, and the truck stays where it is parked.",
+      "The game starts in front of the pound, next to the truck.",
+      "At the workshop, Dédé sells the rifle on credit. What you still owe goes on his tab and comes out of your next catches.",
+      "New settings, with a volume for each kind of sound, inverted mouse, field of view, brightness and sound in the background.",
+      "You can hear swimming, splashes, wet footsteps, and calm water near the lake and the pool.",
+      "The gnome, the barbecue, the football, the firecracker, the swim ring and the sleeping gas bomb have their own picture in the satchel."
     ],
     "improved": [],
     "fixed": [
-      "La camionnette glisse le long des murs au lieu de s'y cogner.",
-      "Un habitant ne finit plus dans un mur, un comptoir ou une clôture.",
-      "Ce qu'on porte ne paraît plus énorme contre un mur.",
-      "Les curseurs des options se déplacent à la souris.",
-      "Les sons les plus forts sont ramenés au niveau des autres.",
-      "Chaque objectif ne demande qu'une chose à la fois, avec son compte.",
-      "Une bête qui a passé la nuit dans la cage se lève là où il y a de la place.",
-      "Un habitant renversé tombe de la même façon sur tous les écrans."
+      "The truck slides along walls instead of banging into them.",
+      "A villager no longer ends up in a wall, a counter or a fence.",
+      "What you carry no longer looks huge against a wall.",
+      "The sliders in the options can be moved with the mouse.",
+      "The loudest sounds have been brought down to the level of the others.",
+      "Each objective asks for one thing at a time, with its own count.",
+      "An animal that spent the night in the cage gets up where there is room.",
+      "A villager who is knocked over falls the same way on every screen."
     ],
     "edited": true
   },
   {
-    "version": "Build du 25 novembre",
+    "version": "Build of 25 November",
     "date": "2026-11-25",
     "new": [
-      "Vingt-cinq espèces bougent les pattes, la tête et la queue, chacune à sa façon. L'autruche balance le cou, la tortue géante avance lentement et le lapin bondit.",
-      "Une vraie rampe de chargement et un hayon à lattes à l'arrière de la camionnette.",
-      "Le russe, le chinois, le japonais et le coréen ont leurs propres caractères."
+      "Twenty-five species move their legs, head and tail, each in its own way. The ostrich sways its neck, the giant tortoise takes its time and the rabbit hops.",
+      "A real loading ramp and a slatted tailgate at the back of the truck.",
+      "Russian, Chinese, Japanese and Korean are written in their own characters."
     ],
     "improved": [
-      "Le jeu est plus léger. Il ne calcule plus l'herbe ni les pattes que personne ne voit."
+      "The game is lighter. It no longer works out the grass and the legs that nobody can see."
     ],
     "fixed": [
-      "Un joueur couché repose sur le sol, même en pente, sur la rampe ou sur un trottoir.",
-      "Dans toutes les langues, les textes tiennent sur leur panneau.",
-      "La barrière porte un sens interdit, compris partout.",
-      "Le flamant ne croise plus les pattes.",
-      "On ne repart plus d'un bond après avoir été retenu par un mur ou par sa prise."
+      "A player lying down rests on the ground, even on a slope, on the ramp or on a pavement.",
+      "In every language, text fits on its sign.",
+      "The gate carries a no entry sign, understood everywhere.",
+      "The flamingo no longer crosses its legs.",
+      "You no longer shoot off after being held back by a wall or by your catch."
     ],
     "edited": true
   },
   {
-    "version": "Build du 24 novembre",
+    "version": "Build of 24 November",
     "date": "2026-11-24",
     "new": [
-      "Le lasso a une vraie corde, qui pend, se balance et se referme sur l'encolure.",
-      "On peut attraper les habitants au lasso. Ils suivent à petits bonds, disent ce qu'ils en pensent et rentrent chez eux une fois relâchés.",
-      "Les buissons bougent, bruissent et ralentissent qui les traverse.",
-      "Un vrai château d'eau derrière la fourrière.",
-      "Un vrai tableau de bord et un vrai volant dans la camionnette.",
-      "L'enseigne de l'écran titre se balance à son crochet.",
-      "Les fanions et les ampoules pendent à un fil.",
-      "Un panneau au-dessus du guichet dit où poser les bêtes."
+      "The lasso has a real rope, which hangs, swings and tightens around the neck.",
+      "Villagers can be caught with the lasso. They follow in little hops, say what they think of it and go home once you let them go.",
+      "Bushes move, rustle and slow down anyone who walks through them.",
+      "A real water tower behind the pound.",
+      "A real dashboard and a real steering wheel in the truck.",
+      "The sign on the title screen swings on its hook.",
+      "Bunting and light bulbs hang from a string.",
+      "A board above the counter says where to put the animals."
     ],
     "improved": [],
     "fixed": [
-      "Une bête portée glisse le long de ce qu'elle frôle et ne se perd plus dans les virages ni au-dessus d'une clôture.",
-      "De vraies flèches sur le panneau de la rue principale.",
-      "Le repère d'objectif ne passe plus sur le reste de l'écran, et deux textes ne se recouvrent plus."
+      "An animal you carry slides along what it brushes against, and no longer gets lost in bends or over a fence.",
+      "Real arrows on the sign in the main street.",
+      "The objective marker no longer covers the rest of the screen, and texts no longer overlap."
     ],
     "edited": true
   },
   {
-    "version": "Build du 22 novembre",
+    "version": "Build of 22 November",
     "date": "2026-11-22",
     "new": [
-      "Quatre agents de plus à choisir dans les options, chacun avec sa carrure.",
-      "Cacahuètes, bananes et pastèques rendent un cœur, comme le poisson.",
-      "Les clôtures arrêtent le joueur et laissent passer les poules. Les hautes grilles vertes ne se sautent pas.",
-      "La somme en caisse passe au rouge quand l'argent manque."
+      "Four more officers to choose from in the options, each with their own build.",
+      "Peanuts, bananas and watermelons give back a heart, just like fish.",
+      "Fences stop the player and let hens through. The tall green railings cannot be jumped.",
+      "The money in the till turns red when you are short."
     ],
     "improved": [],
     "fixed": [
-      "Le grand coup de Bernard, le gorille, s'annonce au sol.",
-      "Le bélier ne fuit plus son propre combat.",
-      "Les touches portent leur nom dans la langue du jeu.",
-      "Les cris des habitants sont plus discrets.",
-      "Les plantes du zoo ne traversent plus les grilles ni les cages."
+      "Bernard the gorilla's big blow is announced on the ground.",
+      "The ram no longer runs away from its own fight.",
+      "Keys are named in the language of the game.",
+      "The cries of the villagers are quieter.",
+      "The plants of the zoo no longer grow through railings and cages."
     ],
     "edited": true
   },
   {
-    "version": "Build du 21 novembre",
+    "version": "Build of 21 November",
     "date": "2026-11-21",
     "new": [
-      "Le jeu s'appelle Who Let the Zoo Out, et son écran titre se promène dans le vrai village, de jour comme de nuit.",
-      "Le jeu parle douze langues.",
-      "Les boss tournent autour de leur cible, chargent plusieurs fois de suite et changent de joueur.",
-      "Un collègue peut relever un joueur à terre.",
-      "Manger ou boire rend un cœur, et toute l'équipe est remise d'aplomb chaque matin.",
-      "Une musique pour le titre, le jour, la nuit et les boss, et trente-six nouveaux bruitages.",
-      "Le plein écran par défaut, et beaucoup moins de texte à l'écran."
+      "The game is now called Who Let the Zoo Out, and its title screen wanders through the real village, by day and by night.",
+      "The game speaks twelve languages.",
+      "Bosses circle their target, charge several times in a row and switch players.",
+      "A colleague can help up a player who is down.",
+      "Eating or drinking gives back a heart, and the whole team is back in shape every morning.",
+      "Music for the title, the day, the night and the bosses, and thirty-six new sound effects.",
+      "Full screen by default, and much less text on the screen."
     ],
     "improved": [],
     "fixed": [
-      "La fléchette se plante là où on la voit toucher la bête.",
-      "Une bête qui se réveille repart sans ses fléchettes.",
-      "Bernard, le gorille, laisse tranquilles les joueurs à terre."
+      "A dart sticks where you see it hit the animal.",
+      "An animal that wakes up leaves without its darts.",
+      "Bernard the gorilla no longer bothers players who are down."
     ],
     "edited": true
   },
   {
-    "version": "Build du 18 novembre",
+    "version": "Build of 18 November",
     "date": "2026-11-18",
     "new": [
-      "Un écran titre peint et des menus en autocollants.",
-      "Un joueur renversé voit son propre corps de l'extérieur, et ses outils restent là où il est tombé.",
-      "Le guichet, la pointeuse, la machine à tickets à gratter et la roue de la fête ont leur propre modèle.",
-      "Un stand de pétards, une course de poules en dossards et un distributeur de boissons."
+      "A painted title screen and menus made of stickers.",
+      "A player who is knocked over sees their own body from outside, and their tools stay where they fell.",
+      "The counter, the time clock, the scratch card machine and the wheel of the fair have their own models.",
+      "A firecracker stand, a hen race with numbered bibs and a drinks machine."
     ],
     "improved": [],
     "fixed": [],
     "edited": true
   },
   {
-    "version": "Build du 17 novembre",
+    "version": "Build of 17 November",
     "date": "2026-11-17",
     "new": [
-      "Trois petits travaux payés pour commencer.",
-      "Une vraie eau dans le lac et dans la piscine, où l'on patauge et où l'on nage.",
-      "La pêche, avec une canne vendue au lac et quatre sortes de poissons.",
-      "De nouveaux menus, qui se parcourent aussi au clavier.",
-      "Les étals et les relais de la fourrière ont de vrais modèles, avec leur enseigne peinte."
+      "Three small paid jobs to get started.",
+      "Real water in the lake and in the pool, for wading and swimming.",
+      "Fishing, with a rod sold at the lake and four kinds of fish.",
+      "New menus that also work with the keyboard.",
+      "The stalls and the drop-off points of the pound have real models, with their painted signs."
     ],
     "improved": [],
     "fixed": [
-      "Les barrières des quartiers ne se contournent plus et ne se sautent plus.",
-      "La lampe n'éblouit plus de près.",
-      "Un objet posé à ses pieds ne fait plus décoller son porteur.",
-      "Le jour revient tout seul après la nuit.",
-      "Tous les habitants répondent quand on leur parle."
+      "The gates of the neighbourhoods can no longer be walked around or jumped over.",
+      "The torch no longer dazzles you up close.",
+      "An item dropped at your feet no longer sends you flying.",
+      "Day comes back by itself after the night.",
+      "Everyone in the village answers when you talk to them."
     ],
     "edited": true
   },
   {
-    "version": "Build du 16 novembre",
+    "version": "Build of 16 November",
     "date": "2026-11-16",
     "new": [
-      "Une boutique dans chaque quartier, avec son propre outil. Mégaphone à la zone commerciale, bouées à la base de loisirs, poêle à frire à la campagne, buisson portatif et bombe soporifique au zoo.",
-      "Les habitants parlent dans des bulles de bande dessinée, au-dessus de leur tête.",
-      "Les boss repèrent le joueur le plus proche, se cabrent et viennent le charger.",
-      "Combats de boss avec coups annoncés au sol, grande barre de vie et épingle sur la cible.",
-      "Routes sinueuses avec de la boue, passants, radar de vitesse.",
-      "Déchargement automatique à la fourrière et relais de dépôt dans les quartiers.",
-      "Film de fin, grande roue de la fête, course de poules avec paris, pétards, boisson énergisante, outils qu'on peut lancer.",
-      "Registre du zoo. Une bête rendue y reste, et le village est propre quand il n'en reste plus.",
-      "Nouvelle interface, carte aérienne, radar et quota par lieu. Les habitants se laissent taquiner.",
-      "L'écran de fin affiche le jour, l'heure de la dernière prise et le temps de jeu."
+      "A shop in every neighbourhood, each with its own tool. Megaphone at the retail park, swim rings at the leisure lake, frying pan in the countryside, portable bush and sleeping gas bomb at the zoo.",
+      "Villagers talk in comic book speech bubbles above their heads.",
+      "Bosses spot the nearest player, rear up and charge.",
+      "Boss fights with blows announced on the ground, a big health bar and a pin on the target.",
+      "Winding roads with mud, passers-by and a speed camera.",
+      "Automatic unloading at the pound and drop-off points in the neighbourhoods.",
+      "An ending film, a prize wheel at the fair, a hen race with bets, firecrackers, an energy drink and tools you can throw.",
+      "A zoo register. An animal handed in stays there, and the village is clear once none are left.",
+      "A new interface, a map seen from above, a radar and a quota for each place. Villagers can be teased.",
+      "The end screen shows the day, the time of the last catch and how long you played."
     ],
+    "improved": [],
     "fixed": [
-      "La camionnette peut atteindre tous les lieux, les panneaux ne sont plus sur la route.",
-      "Aucune bête ne saute plus une barrière, les gros boss ne sautent plus rien.",
-      "L'herbe ne traverse plus les étals, les relais et les barrières.",
-      "Son plus calme, plus de drapeau à la fourrière.",
-      "La langue suit celle de Windows au premier lancement."
+      "The truck can reach every place, and signs no longer stand on the road.",
+      "No animal jumps over a gate any more, and the big bosses no longer jump over anything.",
+      "Grass no longer grows through stalls, drop-off points and gates.",
+      "Calmer sound, and no more flag at the pound.",
+      "The game follows the language of Windows on first launch."
     ],
     "edited": true
   },
   {
-    "version": "Build du 15 novembre",
+    "version": "Build of 15 November",
     "date": "2026-11-15",
     "new": [
-      "Premier prototype jouable en coopération en ligne.",
-      "Journées de travail avec le quota du maire, sept quartiers, menus, options et sauvegarde.",
-      "Chapitres d'histoire et fête du village.",
-      "Départ à pied avec une épuisette, vente des bêtes au guichet de Josiane.",
-      "Les bêtes, le décor et les personnages en modèles 3D faits pour le jeu, style low-poly aux grands yeux ronds.",
-      "Ceinture d'outils, besace et lasso, prise portée dans le filet.",
-      "Six lieux bordés de haies et une nouvelle fourrière.",
-      "Camionnette ouverte avec un vrai poste de conduite, boss, jour et nuit.",
-      "Touches réglables, options graphiques, anglais et français.",
-      "La touche P, et des bêtes qui s'en souviennent."
+      "First playable prototype, in online co-op.",
+      "Working days with the mayor's quota, seven neighbourhoods, menus, options and saves.",
+      "Story chapters and the village fete.",
+      "You start on foot with a landing net and sell the animals at Josiane's counter.",
+      "Animals, scenery and characters made for the game as 3D models, in a low-poly style with big round eyes.",
+      "A tool belt, a satchel and a lasso, and the catch carried in the net.",
+      "Six places lined with hedges and a new pound.",
+      "An open truck with a real driver's seat, bosses, day and night.",
+      "Keys you can change, graphics options, English and French.",
+      "The P key, and animals that remember it."
     ],
+    "improved": [],
     "fixed": [
-      "Chargement de la camionnette en une seule touche."
+      "Loading the truck takes a single key."
     ],
     "edited": true
   }

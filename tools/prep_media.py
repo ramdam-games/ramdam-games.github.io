@@ -5,7 +5,7 @@ Sources stay in the game projects; run again after new captures.
 import json
 import os
 import sys
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "assets", "img")
@@ -32,7 +32,7 @@ FOURRIERE_SHOTS = {
     "carte": "Shots/ending1/tour_c1_map.png",
 }
 
-# the pictures of the Steam page, where the game is in English: both pages show them. Tools/film.ps1 of the game takes them
+# the pictures of the Steam page. Tools/film.ps1 of the game takes them
 FOURRIERE_STEAM = {
     "pichon": "1_pichon",
     "gorille": "2_gorille",
@@ -46,8 +46,8 @@ FOURRIERE_STEAM = {
     "nuit": "14_nuit",
 }
 
-# taken by the game: tools/render_shots.py site build/site --lang fr, then tools/site_islands.tscn,
-# and tools/render_shots.py site build/site_en --lang en for the page in English
+# taken by the game: tools/render_shots.py site build/site_en --lang en for what the site shows, and
+# tools/render_shots.py site build/site --lang fr then tools/site_islands.tscn for the islands and the French pictures, kept
 FLORIVER_SHOTS = ("titre", "prairie", "lagon", "clairiere", "jungle", "desert", "automne", "toundra", "cerisiers", "nuit", "pouvoirs",
                   "missions", "carte", "gagne", "jour")
 FLORIVER_HOURS = ("h08", "h13", "h19", "h23")
@@ -87,15 +87,14 @@ def fourriere_logo():
 
 
 def fourriere_steam():
-    """The pictures of the page of the game, then the one of each home page."""
+    """The pictures of the page of the game, then the one of the home page."""
     out = os.path.join(OUT, "fourriere", "en")
     for name, shot in FOURRIERE_STEAM.items():
         src = os.path.join(FOURRIERE, "Store", "images", f"screenshot_{shot}.png")
         save_jpg(src, os.path.join(out, name + ".jpg"), 1600)
         save_jpg(src, os.path.join(out, "thumbs", name + ".jpg"), 640)
-    for make, shot, folder in ((town_hall_card, "13_mairie", out), (square_card, "2_gorille", os.path.dirname(out))):
-        make(os.path.join(FOURRIERE, "Store", "images", f"screenshot_{shot}.png")).save(
-            os.path.join(folder, "accueil.jpg"), "JPEG", quality=86, optimize=True, progressive=True)
+    town_hall_card(os.path.join(FOURRIERE, "Store", "images", "screenshot_13_mairie.png")).save(
+        os.path.join(out, "accueil.jpg"), "JPEG", quality=86, optimize=True, progressive=True)
 
 
 def fill_from_edges(im, box):
@@ -115,23 +114,12 @@ def fill_from_edges(im, box):
 
 
 def town_hall_card(src):
-    """The picture of the home page in English: the gorilla on the town hall. What the game writes on the screen goes, the
+    """The picture of the home page: the gorilla on the town hall. What the game writes on the screen goes, the
     objective under the sky and the sight under the window, and the bottom gets dark under the words of the card."""
     im = Image.open(src).convert("RGB")
     fill_from_edges(im, (26, 24, 584, 204))
     im.paste(im.crop((952, 547, 970, 559)), (952, 535))
     return dark_below(im.crop((150, 0, 1550, 920)), [(0, 0), (.31, 0), (.45, .62), (.7, .86), (.84, 1), (1, 1)])
-
-
-def square_card(src):
-    """The picture of the home page in French: the gorilla in the square, without a word in English. The sight of the game
-    is on his eye, the other eye lends its white."""
-    im = Image.open(src).convert("RGB")
-    white = Image.new("L", (15, 13), 0)
-    ImageDraw.Draw(white).ellipse((-4, -13, 20, 11), fill=255)
-    skin = im.crop((953, 549, 968, 550)).resize((15, 13))
-    im.paste(Image.composite(im.crop((916, 525, 931, 538)), skin, white), (953, 534))
-    return dark_below(im.crop((430, 385, 1500, 1080)), [(0, 0), (.3, 0), (.44, .6), (.64, .88), (.76, 1), (1, 1)])
 
 
 def dark_below(im, stops):

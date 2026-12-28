@@ -585,10 +585,3 @@ body.t-floriver .news-card:hover { transform: none; border-color: var(--accent);
   .ramdam-in { padding-top: 104px; }
   .parade img { height: calc(var(--h, 1) * 50px); margin-right: 22px; }
 }
-
-/* ---------- the menu in English, where the journal says that it is in French ---------- */
-.nav nav small { font-size: 13px; }
-@media (max-width: 560px) {
-  html:lang(en) .nav nav a { position: relative; }
-  .nav nav small { position: absolute; left: 50%; top: 21px; transform: translateX(-50%); font-size: 11px; line-height: 1; white-space: nowrap; }
-}

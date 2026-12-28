@@ -1,12 +1,13 @@
 """Fill content/journal/<game>.json from each game's git history.
 
 Versions come from tags (mode "tags") or from commit days (mode "days").
-feat -> Nouveautés, fix -> Corrections, perf/style/ui/ux -> Améliorations,
-everything else is counted as technical work, and so are the lines that speak
-of the workshop (secrets, files, names in the code). A version marked "edited"
-was rewritten by hand and is never touched again; history older than the
-newest edited version is left as it is. A game that is played on the site has
-its number in content/playable: a tag above it is not out yet, and waits.
+feat -> New, fix -> Fixed, perf/style/ui/ux -> Improved, everything else is
+counted as technical work, and so are the lines that speak of the workshop
+(secrets, files, names in the code) or come from it (tests, films, tools).
+A version marked "edited" was rewritten by hand and is never touched again;
+history older than the newest edited version is left as it is. A game that is
+played on the site has its number in content/playable: a tag above it is not
+out yet, and waits.
 
 Usage: python tools/sync_journal.py [--checkout slug=path ...]
 """
@@ -19,9 +20,10 @@ import re
 import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
-          "septembre", "octobre", "novembre", "décembre"]
-SUBJECT = re.compile(r"^(?P<type>[a-z]+)(\([^)]*\))?!?:\s*(?P<text>.+)$", re.I)
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
+          "September", "October", "November", "December"]
+SUBJECT = re.compile(r"^(?P<type>[a-z]+)(\((?P<scope>[^)]*)\))?!?:\s*(?P<text>.+)$", re.I)
+INSIDE = {"bot", "ci", "director", "film", "release", "store", "test", "tests", "tools", "trailer"}
 WORKSHOP = re.compile(
     r"(?i)(password|passwd|token|secret|credential|keystore|certificat|autoplay|\b(bot|workflow|github|gradle|sdk|ci)\b"
     r"|\b[a-z]:[\\/]|\b[\w-]+\.(gd|cs|py|json|md|yml|cfg|txt|html|png|pem|exe|zip|wasm|aab|apk)\b)")
@@ -37,7 +39,7 @@ def git(path, *args):
 def clean(text):
     text = text.strip().replace(" — ", ", ").replace("—", ",").replace(" – ", ", ")
     text = text.rstrip(".")
-    return text[:1].upper() + text[1:]
+    return text[:1].upper() + text[1:] + "."
 
 
 def commits(path, rev_range):
@@ -55,7 +57,8 @@ def classify(items):
     for _, _, subject in reversed(items):
         m = SUBJECT.match(subject)
         kind = BUCKET.get(m.group("type").lower()) if m else None
-        if not kind or subject.lower().startswith("revert"):
+        scope = (m["scope"] or "").lower() if m else ""
+        if not kind or scope in INSIDE or subject.lower().startswith("revert"):
             entry["tech"] += 1
             continue
         text = clean(m.group("text"))
@@ -88,7 +91,7 @@ def by_days(path):
     versions = []
     for day in sorted(days):
         d = datetime.date.fromisoformat(day)
-        label = f"Build du {'1er' if d.day == 1 else d.day} {MONTHS[d.month - 1]}"
+        label = f"Build of {d.day} {MONTHS[d.month - 1]}"
         versions.append({"version": label, "date": day, **classify(days[day])})
     return versions
 
@@ -122,7 +125,6 @@ def merge(existing, fresh):
             continue
         if not (v["new"] or v["improved"] or v["fixed"]):
             continue
-        v["lang"] = "en"
         keep[v["version"]] = v
     return sorted(keep.values(), key=order, reverse=True)
 

@@ -3,19 +3,19 @@
     "version": "2.4.0",
     "date": "2026-12-28",
     "new": [
-      "Le voyage passe de 120 à 480 niveaux, dans 32 mondes. Les étoiles déjà gagnées sont gardées.",
-      "De nouvelles idées sur les îles, avec des animaux à qui donner à boire, des abeilles, des grenouilles, des cadenas, du sable et des sources endormies.",
-      "Trois pouvoirs pour les îles qui résistent, le nuage, la taupe et la fleur géante. Une victoire avec un pouvoir vaut une étoile.",
-      "Un cadeau par jour, trois missions, des coffres d'étoiles et un voyage de cinq îles chaque week-end. Rien n'est tiré au sort."
+      "The journey grows from 120 to 480 levels, in 32 worlds. Stars you have already won are kept.",
+      "New ideas on the islands, with thirsty animals, bees, frogs, padlocks, sand and sleeping springs.",
+      "Three powers for the toughest islands, the cloud, the mole and the giant flower. A win with a power is worth one star.",
+      "A gift every day, three missions, star chests and a trip of five islands each weekend. Nothing is drawn at random."
     ],
     "improved": [
-      "Les fleurs s'ouvrent avec plus d'élan, et à la fin d'une île chaque goutte qui reste devient une fleur géante.",
-      "Quand une île est perdue, le jeu dit si un de tes pouvoirs peut encore la sauver.",
-      "Dans un navigateur, les îles lointaines arrivent pendant les premiers niveaux, et le jeu commence aussi vite qu'avant."
+      "Flowers open with more bounce, and at the end of an island each drop left over becomes a giant flower.",
+      "When an island is lost, the game tells you if one of your powers can still save it.",
+      "In a browser, the faraway islands load during the first levels, and the game starts as fast as before."
     ],
     "fixed": [
-      "Le matin, le soir et la nuit, les reflets du ruisseau suivent de nouveau le courant.",
-      "Même quand le doigt va très vite, une fleur n'éclôt plus avant l'arrivée de l'eau."
+      "In the morning, in the evening and at night, the glints on the brook follow the current again.",
+      "Even when your finger goes very fast, a flower no longer opens before the water gets there."
     ],
     "edited": true
   },
@@ -25,8 +25,8 @@
     "new": [],
     "improved": [],
     "fixed": [
-      "Une vidéo qui s'ouvre trop tard n'est plus perdue. Regardée jusqu'au bout, elle paie la prochaine aide.",
-      "Une pub qui se ferme toute seule ne bloque plus la partie."
+      "A video that opens too late is no longer lost. Watched to the end, it pays for the next help.",
+      "An ad that closes by itself no longer blocks the game."
     ],
     "edited": true
   },
@@ -34,10 +34,10 @@
     "version": "2.3.0",
     "date": "2026-12-23",
     "new": [
-      "Sur Android, à partir du neuvième niveau, une partie perdue coûte une vie. Elle revient avec le temps ou avec une vidéo, et le jeu prévient avant de recommencer ou de quitter.",
-      "Toujours sur Android et à partir du neuvième niveau, la première victoire sur un niveau à piment donne un indice, et celle du dernier niveau d'une île donne trois gouttes.",
-      "La boutique propose des indices, des gouttes et une journée de vies illimitées. Les 120 niveaux se finissent sans rien acheter.",
-      "Dans un navigateur, il n'y a ni vies ni boutique, et toute l'aide reste gratuite."
+      "On Android, from the ninth level on, losing a level costs one life. It comes back with time or with a video, and the game warns you before you start over or leave.",
+      "Also on Android and from the ninth level on, the first win on a chili level gives a hint, and the first win on the last level of an island gives three drops.",
+      "The shop sells hints, drops and a day of unlimited lives. All 120 levels can be finished without buying anything.",
+      "In a browser there are no lives and no shop, and all the help stays free."
     ],
     "improved": [],
     "fixed": [],
@@ -47,13 +47,13 @@
     "version": "2.2.0",
     "date": "2026-12-23",
     "new": [
-      "Les niveaux sont plus difficiles. Cent neuf sur cent vingt sont nouveaux, et ils se corsent d'une île à l'autre.",
-      "Passé les premiers niveaux, la première idée suffit rarement. Il faut lire l'île avant de verser l'eau, surtout sous un piment.",
-      "Toutes les îles du jour sont nouvelles, douces en début de semaine et corsées le dimanche."
+      "The levels are harder. A hundred and nine out of a hundred and twenty are new, and they get tougher from one island to the next.",
+      "After the first few levels, the first idea is rarely enough. You have to read the island before you pour the water, above all on a chili level.",
+      "All the islands of the day are new, gentle at the start of the week and tough on Sunday."
     ],
     "improved": [
-      "L'indice arrive jusqu'à huit fois plus vite.",
-      "Les étoiles déjà gagnées restent acquises, au classement aussi."
+      "Hints come up to eight times faster.",
+      "Stars you have already won stay yours, in the ranking too."
     ],
     "fixed": [],
     "edited": true
@@ -63,23 +63,23 @@
     "date": "2026-12-23",
     "new": [],
     "improved": [
-      "L'indice garde les trois étoiles de qui n'a rien gaspillé. Il ne fait recommencer que si l'île ne peut vraiment plus fleurir.",
-      "Un indice gagné ne se perd plus. S'il n'a pas eu le temps de venir, il attend l'île suivante.",
-      "L'île du jour explique chaque nouveauté l'une après l'autre, même à qui n'a encore joué aucun niveau.",
-      "Ce qui a été gagné sans réseau rejoint le classement dès qu'il revient.",
-      "Dans un navigateur, le jeu repart tout seul quand son affichage est coupé."
+      "The hint keeps the three stars of a player who has wasted nothing. It only has you start over when the island really cannot bloom any more.",
+      "A hint you have earned is never lost. If it did not have time to come, it waits for the next island.",
+      "The island of the day explains new things one at a time, even if you have not played a level yet.",
+      "What you win offline joins the ranking as soon as you are back online.",
+      "In a browser, the game recovers by itself when its display is cut off."
     ],
     "fixed": [
-      "Une vidéo donne toujours ce pour quoi elle a été regardée, et une publicité ne bloque plus le jeu.",
-      "La boutique ne s'ouvre plus vide, et un achat terminé hors du jeu est retrouvé au retour.",
-      "La série de jours ne se perd plus à cause d'une horloge mal réglée ou d'une ancienne île rejouée.",
-      "Un niveau que le téléphone a fermé ne prend plus un deuxième cœur.",
-      "Les trois gouttes sont aussi proposées sur les téléphones lents.",
-      "Deux onglets du jeu n'effacent plus ce qui a été gagné dans l'autre.",
-      "Toucher deux fois un bouton n'appuie plus sur ce qui vient d'apparaître dessous.",
-      "Sur la carte, la mascotte ne cache plus le nom de l'île, et la carte s'arrête avec le doigt.",
-      "La carte de fin reste à sa place quand on tourne l'écran.",
-      "Des phrases plus justes, comme celle de la rosée qui annonçait une goutte de trop."
+      "A video always gives what it was watched for, and an ad no longer blocks the game.",
+      "The shop no longer opens empty, and a purchase finished outside the game is found when you come back.",
+      "A run of days is no longer lost because of a wrong clock or an old island played again.",
+      "A level closed by the phone no longer takes a second heart.",
+      "The three drops are also offered on slow phones.",
+      "With the game open in two tabs, one no longer erases what was won in the other.",
+      "Tapping a button twice no longer presses what has just appeared underneath.",
+      "On the map, the mascot no longer hides the name of the island, and the map stops when your finger does.",
+      "The end card stays in place when you turn the screen.",
+      "Clearer wording, like the line about dew that promised one drop too many."
     ],
     "edited": true
   },
@@ -88,14 +88,14 @@
     "date": "2026-12-23",
     "new": [],
     "improved": [
-      "Le ruisseau suit un doigt qui longe le bord de l'eau.",
-      "Glisser hors de la case avant de lever le doigt annule la goutte.",
-      "Une main peut tenir la tablette, le pouce sur l'écran, pendant que l'autre joue."
+      "The brook follows a finger that runs along the edge of the water.",
+      "Sliding off the square before you lift your finger cancels the drop.",
+      "One hand can hold the tablet, thumb on the screen, while the other one plays."
     ],
     "fixed": [
-      "Poser le doigt juste à côté du ruisseau ou frôler un rocher ne gaspille plus de goutte.",
-      "Revenir sur la fenêtre du jeu avec la souris ne verse plus d'eau.",
-      "Une série sauvée par trois gouttes reste sauvée même si l'onglet du navigateur se ferme aussitôt."
+      "Putting a finger right next to the brook or brushing a rock no longer wastes a drop.",
+      "Coming back to the game window with the mouse no longer pours water.",
+      "A run saved by three drops stays saved even if the browser tab closes right away."
     ],
     "edited": true
   },
@@ -103,16 +103,16 @@
     "version": "2.1.0",
     "date": "2026-12-23",
     "new": [
-      "L'eau versée ne revient plus. On cherche son chemin des yeux, puis on trace.",
-      "Une île peut se perdre. Si la dernière goutte tombe trop tôt, ou si le ruisseau n'a plus où aller, il faut recommencer.",
-      "Sous un piment, un seul ruisseau doit tout arroser sans jamais se diviser. Ces vingt-quatre niveaux sont nouveaux.",
-      "Deux gouttes de réserve sur les dix premiers niveaux, une seule ensuite, et aucune sur le dernier niveau de chaque île.",
-      "Le jeu compte les niveaux gagnés de suite, et trois gouttes peuvent sauver une île presque finie.",
-      "L'eau des sources coule et éclabousse."
+      "Poured water no longer comes back. You look for your way first, then you draw it.",
+      "An island can be lost. If the last drop falls too soon, or if the brook has nowhere left to go, you have to start over.",
+      "On a chili level, a single brook has to water everything without ever splitting. These twenty-four levels are new.",
+      "Two spare drops on the first ten levels, one after that, and none on the last level of each island.",
+      "The game counts the levels you win in a row, and three drops can save an island that is almost finished.",
+      "The water of the springs flows and splashes."
     ],
     "improved": [
-      "Le compteur montre toutes les gouttes qui restent.",
-      "Le ruisseau suit mieux un doigt qui coupe les coins."
+      "The counter shows every drop you have left.",
+      "The brook keeps up better with a finger that cuts corners."
     ],
     "fixed": [],
     "edited": true
@@ -121,13 +121,15 @@
     "version": "2.0.0",
     "date": "2026-12-22",
     "new": [
-      "Bloomstead devient Floriver. Le casse-tête d'usine laisse sa place à un casse-tête d'eau, pensé pour le téléphone et la tablette.",
-      "Cent vingt niveaux dans huit mondes, chacun avec sa règle, et une île nouvelle chaque jour.",
-      "Tout le jeu est repeint, des îles à la petite mascotte.",
-      "Le ciel, les sons et la musique suivent l'heure de l'appareil.",
-      "Un classement entre joueurs, pour ceux qui en ont envie.",
-      "Six langues, le français, l'anglais, l'espagnol, le portugais, l'allemand et l'italien."
+      "Bloomstead becomes Floriver. The factory puzzle makes way for a water puzzle, made for phones and tablets.",
+      "A hundred and twenty levels in eight worlds, each with a rule of its own, and a new island every day.",
+      "The whole game has been repainted, from the islands to the little mascot.",
+      "The sky, the sounds and the music follow the time on your device.",
+      "A ranking between players, for those who want one.",
+      "Six languages, English, French, Spanish, Portuguese, German and Italian."
     ],
+    "improved": [],
+    "fixed": [],
     "edited": true
   },
   {
@@ -135,15 +137,16 @@
     "name": "Bloomstead",
     "date": "2026-09-12",
     "new": [
-      "Ouverture en cinématique, et des décors propres à chaque niveau et à chaque monde.",
-      "Tous les écrans passent sur la même matière : bois, liège, parchemin et encre.",
-      "Panneaux suspendus partout dans l'interface.",
-      "Nouvelle boucle musicale acoustique, guitare nylon, flûte et chants d'oiseaux.",
-      "Les chaînes peuvent se séparer en deux.",
-      "Passe complète sur le jeu au toucher."
+      "A cinematic opening, and scenery of its own for each level and each world.",
+      "Every screen shares the same materials, wood, cork, parchment and ink.",
+      "Hanging signs throughout the interface.",
+      "A new acoustic music loop, with nylon guitar, flute and birdsong.",
+      "Chains can split in two.",
+      "A full pass on the touch controls."
     ],
+    "improved": [],
     "fixed": [
-      "Panneau de fin de niveau plus sobre, les étoiles reviennent sur le plateau."
+      "A calmer panel at the end of a level, and the stars are back on the board."
     ],
     "edited": true
   },
@@ -152,9 +155,10 @@
     "name": "Bloomstead",
     "date": "2026-09-05",
     "new": [
-      "Événements sur le plateau pendant la partie.",
-      "Le guide s'appuie sur un solveur qui tourne en direct, ses conseils sont toujours jouables."
+      "Events on the board during a level.",
+      "The guide relies on a solver that runs live, so its advice can always be played."
     ],
+    "improved": [],
     "fixed": [],
     "edited": true
   },
@@ -163,12 +167,13 @@
     "name": "Bloomstead",
     "date": "2026-09-02",
     "new": [
-      "Écran d'accueil redessiné : la clairière vivante, le logo et un rail en bois aux boutons ronds.",
-      "Un bouton Multijoueur grisé annonce la suite."
+      "A redrawn home screen, with the living clearing, the logo and a wooden rail of round buttons.",
+      "A greyed out Multiplayer button hints at what comes next."
     ],
+    "improved": [],
     "fixed": [
-      "Les rochers de l'accueil reposent sur la terre, avec leur ombre.",
-      "La frontière de floraison de l'accueil ne tremble plus."
+      "The rocks of the home screen rest on the ground, with their shadow.",
+      "The edge of the bloom on the home screen no longer shakes."
     ],
     "edited": true
   },
@@ -177,8 +182,9 @@
     "name": "Bloomstead",
     "date": "2026-09-01",
     "new": [],
+    "improved": [],
     "fixed": [
-      "Zones de toucher à la taille du doigt sur les boutons ronds, le geste de rotation est nommé sur écran tactile."
+      "Round buttons have touch areas the size of a finger, and the rotation gesture is named on touch screens."
     ],
     "edited": true
   },
@@ -187,9 +193,10 @@
     "name": "Bloomstead",
     "date": "2026-09-01",
     "new": [
-      "Une pièce posée reste où on l'a mise.",
-      "Une partie perdue recommence d'un geste, gratuitement."
+      "A piece stays where you put it.",
+      "A lost level starts again in one move, for free."
     ],
+    "improved": [],
     "fixed": [],
     "edited": true
   },
@@ -198,16 +205,17 @@
     "name": "Bloomstead",
     "date": "2026-08-30",
     "new": [
-      "Pièces déplaçables à la souris, et un guide central qui ne donne plus de conseil inutile.",
-      "Pastille de rotation au survol d'une pièce, un clic la tourne d'un quart de tour.",
-      "Une machine qui fleurit soigne aussi sa propre case.",
-      "Le guidage indique le sens : pose orientée sur la case suggérée et chevrons sur les pièces mal tournées.",
-      "Tutoriel complet avec usine en direct."
+      "Pieces can be moved with the mouse, and the guide in the centre no longer gives useless advice.",
+      "A rotation badge shows when you hover over a piece, and one click gives it a quarter turn.",
+      "A machine that blooms also heals its own square.",
+      "The guide shows the right direction, with pieces turned towards the suggested square and arrows on the ones that face the wrong way.",
+      "A full tutorial with a live factory."
     ],
+    "improved": [],
     "fixed": [
-      "Un seul guide à la fois à l'écran, plus jamais d'écran muet.",
-      "L'aide activée reste pour tout le niveau.",
-      "Les bulles d'annonce ne s'impriment plus à travers les autres textes."
+      "Only one guide on the screen at a time, and never a silent screen again.",
+      "Help that is turned on stays on for the whole level.",
+      "Announcement bubbles no longer show through the other texts."
     ],
     "edited": true
   },
@@ -216,9 +224,10 @@
     "name": "Bloomstead",
     "date": "2026-08-07",
     "new": [
-      "De vrais cumulus dans le ciel.",
-      "Le diorama repose sur une vraie table en bois."
+      "Real cumulus clouds in the sky.",
+      "The diorama stands on a real wooden table."
     ],
+    "improved": [],
     "fixed": [],
     "edited": true
   },
@@ -227,14 +236,15 @@
     "name": "Bloomstead",
     "date": "2026-08-07",
     "new": [
-      "Un arc-en-ciel après l'averse, et un écran de fin qui respire.",
-      "Une petite guide accompagne tout le tutoriel et fête chaque étape réussie.",
-      "La pêche et les cadeaux de l'usine sur tous les niveaux.",
-      "Cartes-défis distribuées en début de niveau, sur tous les types de niveau.",
-      "Les panneaux portent la signature florale du titre."
+      "A rainbow after the shower, and an end screen with room to breathe.",
+      "A little guide comes along for the whole tutorial and celebrates every step.",
+      "Fishing and gifts from the factory on every level.",
+      "Challenge cards dealt at the start of a level, on every type of level.",
+      "The panels carry the floral signature of the title."
     ],
+    "improved": [],
     "fixed": [
-      "Plus aucun chevauchement dans l'interface."
+      "Nothing overlaps in the interface any more."
     ],
     "edited": true
   },
@@ -243,10 +253,11 @@
     "name": "Bloomstead",
     "date": "2026-07-08",
     "new": [
-      "Page du jeu avec bande-annonce et captures."
+      "A page for the game, with a trailer and screenshots."
     ],
+    "improved": [],
     "fixed": [
-      "Le mode tactile ne parle plus de la touche R."
+      "Touch mode no longer mentions the R key."
     ],
     "edited": true
   },
@@ -255,12 +266,13 @@
     "name": "Bloomstead",
     "date": "2026-07-06",
     "new": [
-      "Le logo du jeu partout : fenêtre, exécutable Windows, lanceur Android, onglet du navigateur.",
-      "Écran de démarrage avec la mascotte."
+      "The logo of the game everywhere, on the window, the Windows program, the Android launcher and the browser tab.",
+      "A start screen with the mascot."
     ],
+    "improved": [],
     "fixed": [
-      "Le jeu ne plante plus sur Android quand la musique boucle.",
-      "Deux boutons contextuels au toucher au lieu de cinq."
+      "The game no longer crashes on Android when the music loops.",
+      "On touch screens, two buttons that adapt to what you are doing replace the former five."
     ],
     "edited": true
   },
@@ -269,9 +281,10 @@
     "name": "Bloomstead",
     "date": "2026-07-02",
     "new": [
-      "Première version publiée : campagne, mode infini, six bâtiments, options, anglais et français.",
-      "Sprites pixel pour tout le monde du jeu et carte du monde en voxels."
+      "First published version, with a campaign, an endless mode, six buildings, options, English and French.",
+      "Pixel sprites for the whole world of the game and a world map in voxels."
     ],
+    "improved": [],
     "fixed": [],
     "edited": true
   }

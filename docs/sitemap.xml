@@ -1,13 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://ramdam-games.github.io/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://ramdam-games.github.io/en/</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://ramdam-games.github.io/journal.html</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://ramdam-games.github.io/jeux/who-let-the-zoo-out/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://ramdam-games.github.io/jeux/who-let-the-zoo-out/journal.html</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://ramdam-games.github.io/en/games/who-let-the-zoo-out/</loc><lastmod>2026-12-24</lastmod></url>
-<url><loc>https://ramdam-games.github.io/jeux/floriver/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://ramdam-games.github.io/jeux/floriver/journal.html</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://ramdam-games.github.io/games/who-let-the-zoo-out/</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://ramdam-games.github.io/games/who-let-the-zoo-out/journal.html</loc><lastmod>2026-12-24</lastmod></url>
+<url><loc>https://ramdam-games.github.io/games/floriver/</loc><lastmod>2026-12-28</lastmod></url>
+<url><loc>https://ramdam-games.github.io/games/floriver/journal.html</loc><lastmod>2026-12-28</lastmod></url>
 <url><loc>https://ramdam-games.github.io/jeux/floriver/jouer/</loc><lastmod>2026-12-28</lastmod></url>
-<url><loc>https://ramdam-games.github.io/en/games/floriver/</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>
