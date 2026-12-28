@@ -7,6 +7,7 @@ import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
+BASE = "https://ramdam-games.github.io/"
 MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
           "septembre", "octobre", "novembre", "décembre"]
 FONTS = ("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800"
@@ -34,9 +35,12 @@ def mark_svg(size=34):
             'm5.8-14h4.2c2.4 0 3.7-1 3.7-2.6 0-1.7-1.3-2.6-3.7-2.6h-4.2z" fill="var(--brand-ink)"/></svg>')
 
 
-def page(*, title, description, body, theme, depth, path, og_image=None, body_class="", root=False, google=True):
+def page(*, title, description, body, theme, depth, path, og_image=None, body_class="", root=False, google=True, card=None):
     up = "/" if root else "../" * depth
-    base = "https://ramdam-games.github.io/"
+    base = BASE
+    own = "" if root else f'\n<link rel="canonical" href="{base}{path}">'
+    if card:
+        own += '\n<script type="application/ld+json">' + json.dumps(card, ensure_ascii=False).replace("<", "\\u003c") + "</script>"
     og = ""
     if og_image:
         image = f"{base}assets/{og_image}?v={asset_version(og_image)}"
@@ -66,7 +70,7 @@ def page(*, title, description, body, theme, depth, path, og_image=None, body_cl
 <meta name="theme-color" content="{THEME_COLORS[theme]}">
 <meta property="og:url" content="{base}{path}">
 {og}
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image">{own}
 <link rel="icon" href="{up}assets/favicon.svg" type="image/svg+xml">
 {fonts}<link rel="stylesheet" href="{up}assets/site.css?v={asset_version("site.css")}">
 </head>
@@ -301,6 +305,35 @@ def playable(g):
         return [["Dans le navigateur", "Version " + f.read().strip()]]
 
 
+def card(g):
+    """What the page of a game says, as search engines and assistants read it (schema.org)."""
+    studio = {"@type": "Organization", "name": DATA["studio"]["name"], "url": BASE}
+    out = {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": g["title"],
+        "url": f"{BASE}jeux/{g['slug']}/",
+        "description": " ".join([g["short"], *g["pitch"]]),
+        "image": f"{BASE}assets/og/{g['slug']}.jpg",
+        "genre": g["genre"],
+        "gamePlatform": [d[0] for d in g["where"] if len(d) > 3] or g["platforms"],      # where it is out already
+        "author": studio,
+        "publisher": studio,
+    }
+    if g.get("languages"):
+        out["inLanguage"] = g["languages"]
+    if g.get("play"):              # it is there, free, in the browser
+        out |= {
+            "@type": ["VideoGame", "WebApplication"],
+            "applicationCategory": "GameApplication",
+            "operatingSystem": "Any",
+            "isAccessibleForFree": True,
+            "offers": {"@type": "Offer", "price": 0, "priceCurrency": "EUR"},
+            "potentialAction": {"@type": "PlayAction", "target": f"{BASE}jeux/{g['slug']}/{g['play']}"},
+        }
+    return out
+
+
 def build_game(g):
     up = "../../"
     slug = g["slug"]
@@ -423,7 +456,7 @@ def build_game(g):
   <button class="lb-next" type="button" aria-label="Image suivante">›</button>
 </dialog>"""
     write(f"jeux/{slug}/index.html", page(title=f"{g['title']} | Ramdam Games", description=g["short"], body=body,
-                                         theme=g["theme"], depth=2, path=f"jeux/{slug}/", og_image=f"og/{slug}.jpg"))
+                                         theme=g["theme"], depth=2, path=f"jeux/{slug}/", og_image=f"og/{slug}.jpg", card=card(g)))
 
     toc = "".join(f'<a href="#{g["slug"]}-{c["version"].replace(" ", "-").lower()}"><strong>{e(version_name(c))}</strong><span>{fr_date(c["date"])}</span></a>' for c in g["changelog"])
     entries = "".join(entry_html(g, c, up) for c in g["changelog"])
@@ -538,6 +571,20 @@ def build_moved_games():
 """)
 
 
+def build_sitemap():
+    """The pages that somebody may look for, with the day of the last version they tell."""
+    last = max(g["changelog"][0]["date"] for g in DATA["games"])
+    pages = [("", last), ("journal.html", last)]
+    for g in DATA["games"]:
+        for name in ["", "journal.html"] + ([g["play"]] if g.get("play") else []):
+            pages.append((f"jeux/{g['slug']}/{name}", g["changelog"][0]["date"]))
+    urls = "".join(f"<url><loc>{BASE}{path}</loc><lastmod>{day}</lastmod></url>\n" for path, day in pages)
+    write("sitemap.xml", f"""<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{urls}</urlset>
+""")
+
+
 def write(rel, text):
     path = os.path.join(DOCS, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
@@ -560,6 +607,7 @@ def main():
     build_privacy()
     build_redirects()
     build_moved_games()
+    build_sitemap()
     with open(os.path.join(DOCS, "assets", "favicon.svg"), "w", encoding="utf-8") as f:
         f.write(mark_svg(64).replace('class="mark" ', 'xmlns="http://www.w3.org/2000/svg" ')
                 .replace("var(--brand-ink)", "#1b0f0b").replace("var(--brand)", "#ff5a36"))
